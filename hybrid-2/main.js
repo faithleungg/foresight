@@ -1159,3 +1159,13 @@ return { setup: setup, render: render, manifest: manifest };
   update();
 })();
 
+/* Videos with data-rate play slower or faster than recorded (Hybrid 2 hero: 0.6x, Agentation note) */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-rate]'), function (v) {
+    var r = parseFloat(v.getAttribute('data-rate')) || 1;
+    function set() { v.defaultPlaybackRate = r; v.playbackRate = r; }
+    set();
+    v.addEventListener('loadedmetadata', set);
+    v.addEventListener('play', set);
+  });
+})();

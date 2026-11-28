@@ -906,3 +906,8 @@ main { border-left: 0; }
 .co-letter-railfield { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--rail) - 1px); width: var(--rail); background: #000; overflow: hidden; pointer-events: none; z-index: 0; --glyph: #fff; }
 .co-letter-railfield .co-vision-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 @media (max-width: 900px) { .co-letter-railfield { display: none; } }
+
+/* Home hero (Teal): the sphere loop, only to the right of the rail; the rail column stays plain dark (Agentation note) */
+.hero--video .hero-video { left: var(--rail); width: calc(100% - var(--rail)); filter: none; }
+.hero--video { background: #000; }
+@media (max-width: 900px) { .hero--video .hero-video { left: 0; width: 100%; } }

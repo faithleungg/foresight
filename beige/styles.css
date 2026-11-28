@@ -919,3 +919,8 @@ main { border-left: 0; }
 /* "You stay in control": active layer in sand instead of teal (Agentation note) */
 .slab.is-top .art path { fill: color-mix(in srgb, #ece8e0 40%, var(--slab)); }
 .tone-light .slab.is-top .art path { fill: var(--sand); }
+
+/* Home hero (Beige): the yellow sphere loop, only to the right of the rail; the rail column stays plain dark (Agentation note) */
+.hero--video .hero-video { left: var(--rail); width: calc(100% - var(--rail)); filter: none; }
+.hero--video { background: #000; }
+@media (max-width: 900px) { .hero--video .hero-video { left: 0; width: 100%; } }

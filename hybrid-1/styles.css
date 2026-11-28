@@ -717,7 +717,7 @@ main { border-left: 0; }
 /* MSI evidence: the tab underline runs the full width of its column (Agentation note) */
 .msi-evidence-inner > .msi-tabs-wrap .msi-tabs { margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
 .msi-evidence-inner > .msi-tabs-wrap .msi-tab { justify-content: flex-start; } /* Patients icon lines up with the text below (Agentation note) */ /* line runs edge to edge; tabs inset 24px so "Medical Knowledge" isn't at the edge (Agentation notes) */
-.msi-evidence-inner > .msi-tabs-wrap { padding-top: 24px; padding-bottom: 24px; } /* 24px top and bottom (Agentation note) */
+.msi-evidence-inner > .msi-tabs-wrap { padding-top: 32px; } /* 32px (Agentation note) */
 
 /* Estimate chart: as tall as the text column beside it (heading to button), width follows (Agentation note) */
 @media (min-width: 901px) {
@@ -776,33 +776,10 @@ main { border-left: 0; }
 .emi-inner .stem-b svg { visibility: hidden; } /* no arrowheads: beads travel both ways (Agentation note); the line runs all the way to the card */  /* keep only the arrowhead from the SVG */
 .emi-inner .vline { width: 1px; }
 
-/* HYBRID 1: light footer over the paper, light-grey grain multiplied on top (Agentation note) */
-.foot.tone-light > canvas { mix-blend-mode: multiply; opacity: .45; }
-.foot--photo.tone-light .foot-nav h4 { color: rgba(0,0,0,.5); }
-
-/* HYBRID 1: programs row on paper - dark-teal program icons on the light-mode tile (Agentation note) */
-.tone-light .cm-ico:has(img[src$="ccm-light.svg"]), .tone-light .cm-ico:has(img[src$="pcm-light.svg"]), .tone-light .cm-ico:has(img[src$="rpm-light.svg"]) { background: rgba(93,164,163,.16); } /* lighter tile (Agentation note) */
-.cm-ico img[src$="ccm-light.svg"] { width: 19.5px; height: 21.2px; }
-.cm-ico img[src$="pcm-light.svg"] { width: 20.5px; height: 20.4px; }
-
-/* HYBRID 1: Care Management fully light - warm off-white tiles instead of the black ones (Agentation note) */
-.tone-light .cm-item--tile img[src*="tiles-warm/"] { background: #f4f2ec; border-bottom: 0; }
-/* HYBRID 1: "Book a call" on paper - dark text and brackets */
-.tone-light .cm-call { color: #212121; }
-.tone-light .cm-call .bracket path { stroke: #212121; }
-
-/* HYBRID 1: founder letter sits on the vision glyph field, dimmed, running under the rail too (Agentation note) */
-.co-letter { position: relative; }
-/* Glyph field: the founder-letter heading cell and the rail beside it only, not the letter text (Agentation note) */
-.co-letter-field { position: absolute; top: 0; bottom: 0; right: 100%; left: calc(-1 * var(--rail)); /* rail only; the heading cell is plain black (Agentation note) */ z-index: 0; pointer-events: none; overflow: hidden; --glyph: #fff; }
-.co-letter-field .co-vision-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.co-letter > .co-cell { position: relative; z-index: 1; }
-.co-letter .co-cell--side > .h-section { position: relative; z-index: 1; }
-@media (max-width: 900px) { .co-letter-field { display: none; } }
-
-/* Care Management tiles: glyph field behind the UI mockups (vision.js masks out the cards; Agentation note) */
-.cm-tile-art { position: relative; border-radius: 4px; overflow: hidden; --glyph: #212121; --pixel: #f4f2ec; } /* hover trail in the paper colour (Agentation note) */
-.cm-tile-art .co-vision-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* "You stay in control": the active (top) layer in the nav teal, toned down (Agentation note) */
+.slab .art path { transition: fill .35s; }
+.slab.is-top .art path { fill: color-mix(in srgb, #96dddc 40%, var(--slab)); } /* top face and both sides; a touch brighter on dark (Agentation notes) */
+.tone-light .slab.is-top .art path { fill: color-mix(in srgb, #96dddc 28%, var(--slab)); }
 
 /* MSI clinical evidence: heading on top; under it one row with the tabs stacked on the left and the
    description on the right. The active tab's bar fills over --msi-dwell, then the next tab opens (msi.js; Agentation note). */
@@ -837,10 +814,14 @@ main { border-left: 0; }
   .msi-evidence-inner > .msi-tabs-wrap .msi-panel { padding: 24px 16px 48px; }
 }
 
-/* "You stay in control": the active (top) layer in the nav teal, toned down (Agentation note) */
-.slab .art path { transition: fill .35s; }
-.slab.is-top .art path { fill: color-mix(in srgb, #96dddc 40%, var(--slab)); } /* top face and both sides; a touch brighter on dark (Agentation notes) */
-.tone-light .slab.is-top .art path { fill: color-mix(in srgb, #96dddc 28%, var(--slab)); }
+/* Company letter: glyph field behind the heading cell and the rail beside it (vision.js; Agentation notes) */
+.co-letter { position: relative; }
+/* Glyph field: the founder-letter heading cell and the rail beside it only, not the letter text (Agentation note) */
+.co-letter-field { position: absolute; top: 0; bottom: 0; right: 100%; left: calc(-1 * var(--rail)); /* rail only (Agentation note) */ z-index: 0; pointer-events: none; overflow: hidden; --glyph: #fff; }
+.co-letter-field .co-vision-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.co-letter > .co-cell { position: relative; z-index: 1; }
+.co-letter .co-cell--side > .h-section { position: relative; z-index: 1; }
+@media (max-width: 900px) { .co-letter-field { display: none; } }
 
 /* MSI evidence tabs: teal timer bar; active tab on a light teal wash (Agentation note) */
 .msi-evidence-inner > .msi-tabs-wrap .msi-tab { transition: opacity .2s, background-color .3s; }
@@ -864,11 +845,12 @@ main { border-left: 0; }
 
 /* Progress strokes in ink (black on light, white on dark), not teal (Agentation notes) */
 .msi-evidence-inner > .msi-tabs-wrap .msi-tab::after, .acc-item::before { background: var(--ink); }
+.tone-light .co-letter-field { --glyph: #212121; --pixel: #3f7f7e; } /* light letter band: dark glyphs, teal trail (Agentation note) */
 
-/* MSI "Never finished": top stroke matches the rail line beside it (Agentation note) */
-.tone-dark.msi-improve > * { border-top-color: #7d7d7d; }
+/* Care Management: Three programs on light (teal-ink icons on a pale tile), the tiles band on dark (Agentation notes) */
+.tone-light .cm-ico:has(img[src$="ccm-light.svg"]), .tone-light .cm-ico:has(img[src$="pcm-light.svg"]), .tone-light .cm-ico:has(img[src$="rpm-light.svg"]) { background: rgba(93,164,163,.16); }
+.cm-ico img[src$="ccm-light.svg"] { width: 19.5px; height: 21.2px; }
+.cm-ico img[src$="pcm-light.svg"] { width: 20.5px; height: 20.4px; }
 
-/* Home "Two ways" heading: rules across the rail in line with its top and bottom (Agentation note) */
-.ways-head { position: relative; }
-.ways-head::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--rail)); width: calc(var(--rail) - 1px); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); box-sizing: border-box; pointer-events: none; }
-@media (max-width: 900px) { .ways-head::before { display: none; } }
+/* Home hero: no rail edge line over the video (Agentation note) */
+.hero--video::after { display: none; }
