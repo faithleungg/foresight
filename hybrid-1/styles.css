@@ -886,3 +886,10 @@ main { border-left: 0; }
 
 /* "You stay in control" progress line half a pixel thinner, 3px -> 2.5px, still centred on the rule (Agentation note) */
 .acc-item::before { top: -1.75px; height: 2.5px; }
+
+/* Hero second frame: one wide clip across the whole frame instead of a pair (Agentation note) */
+.hs-panel--wide { left: 0; right: 0; width: 100%; }
+.hs-panel--wide video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Hero: the first clip is very bright, so it plays darker than the others (Agentation note) */
+.hs video[data-dim] { filter: saturate(1.1) contrast(1.04) brightness(.6); }

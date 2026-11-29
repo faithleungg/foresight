@@ -54,8 +54,8 @@
   // ---------- timeline (seconds) ----------
   var T = {
     scaleIn: [0.2, 1.6], vidIn: [1.1, 2.4], type1: [2.4, 3.4], text1Out: [6.0, 6.5],
-    flip: [6.6, 8.8], type2: [9.2, 10.2], solo: [13.3, 14.5], zoom: [13.7, 15.5],
-    text2Out: [15.7, 16.2], type3: [16.4, 17.4], full: [22.0, 23.6], end: 26.3   // claims fade in (no typing), each held to be read (Agentation note)
+    flip: [6.6, 8.8], type2: [9.2, 10.2], solo: [15.3, 16.5], zoom: [15.7, 17.5],   /* paradigm frame held ~2s longer than the original (Agentation notes) */
+    text2Out: [17.7, 18.2], type3: [18.4, 19.4], full: [22.4, 24.0], end: 26.7   /* last (EMR) claim held 1s less (Agentation note) */   // claims fade in (no typing), each held to be read (Agentation note)
   };
   var TEXT = [
     'Physical impact is limited by human capacity.',
@@ -68,9 +68,16 @@
   var lines = [lt, lb, ll, lr];
   var flip = q('.hs-flip'), solo = q('.hs-solo');
   var front = q('[data-face="front"]'), back = q('[data-face="back"]');
-  var panels = Array.prototype.slice.call(stage.querySelectorAll('.hs-panel'));
+  var panels = Array.prototype.slice.call(stage.querySelectorAll('.hs-panel:not(.hs-panel--wide)'));   // half-width panels (the second frame is one wide clip)
   var vids = Array.prototype.slice.call(stage.querySelectorAll('video'));
-  var pairVids = vids.slice(0, 4), soloVid = vids[4];
+  var pairVids = Array.prototype.slice.call(stage.querySelectorAll('.hs-flip video')), soloVid = stage.querySelector('.hs-solo video');
+  // per-clip playback speed (data-rate), e.g. the cell clip at half speed so it doesn't feel flashy (Agentation note)
+  vids.forEach(function (v) {
+    var r = parseFloat(v.getAttribute('data-rate'));
+    if (!r) return;
+    function set() { v.defaultPlaybackRate = r; v.playbackRate = r; }
+    set(); v.addEventListener('loadedmetadata', set); v.addEventListener('play', set);
+  });
   var claims = Array.prototype.slice.call(stage.querySelectorAll('.hs-claim'));
   var shown = ['', '', ''];
 
