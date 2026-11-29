@@ -38,7 +38,26 @@
 </nav>
 
 <header class="hero hero--video" id="top" aria-hidden="true">
-  <video class="hero-video" src="assets/hero-new.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+  <div class="hs" id="hero-stage">
+    <div class="hs-line hs-line--h" data-line="top"></div>
+    <div class="hs-line hs-line--h" data-line="bot"></div>
+    <div class="hs-line hs-line--v" data-line="left"></div>
+    <div class="hs-line hs-line--v" data-line="right"></div>
+    <div class="hs-flip">
+      <div class="hs-face" data-face="front">
+        <div class="hs-panel hs-panel--l"><video src="assets/hero/v1.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+        <div class="hs-panel hs-panel--r"><video src="assets/hero/v2.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+      </div>
+      <div class="hs-face" data-face="back">
+        <div class="hs-panel hs-panel--l"><video src="assets/hero/v3.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+        <div class="hs-panel hs-panel--r"><video src="assets/hero/v4.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+      </div>
+    </div>
+    <div class="hs-solo"><video src="assets/hero/v5.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+    <p class="hs-claim" data-claim="1"></p>
+    <p class="hs-claim" data-claim="2"></p>
+    <p class="hs-claim" data-claim="3"></p>
+  </div>
 </header>
 
 <main>
@@ -288,6 +307,7 @@
 </main>
 
 <script src="main.js"></script>
+<script src="hero.js"></script>
 <script src="../switch.js"></script>
 </body>
 </html>

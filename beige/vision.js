@@ -262,7 +262,7 @@
 
   field(document.querySelector('.co-vision-art'));
   // Beige: black rail beside the letter, dispersed glyph field (Agentation note)
-  field(document.querySelector('.co-letter-railblack'), { cover: true, window: true, thin: 0.3 });
+  field(document.querySelector('.co-letter-railblack'), { cover: true, window: true, thin: 0.3, dim: 0.45 });   // quieter so the nav reads over it (Agentation note)
   field(document.querySelector('.co-letter-field'), { cover: true, window: true, thin: 0.3 });   // rail only, spread out (Agentation notes)
   // Care Management: behind the three UI mockups (Agentation note)
   document.querySelectorAll('.cm-tile-art').forEach(function (el) {

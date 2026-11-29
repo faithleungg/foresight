@@ -1,9 +1,9 @@
-/* Preview switch (not part of the site): floating Hybrid 1 / Hybrid 2 / Beige / Teal toggle.
+/* Preview switch (not part of the site): floating Hybrid 1 / Beige / People / No people / Centered toggle.
    Each version lives in its own folder; this jumps to the same page and scroll position in another version. */
 (function () {
-  var VERSIONS = ['hybrid-1', 'hybrid-2', 'beige', 'teal'];
-  var LABELS = { 'hybrid-1': 'Hybrid 1', 'hybrid-2': 'Hybrid 2', beige: 'Beige', teal: 'Teal' };
-  var m = location.pathname.match(/^(.*\/)(hybrid-1|hybrid-2|beige|teal)\/(.*)$/);
+  var VERSIONS = ['hybrid-1', 'beige', 'people', 'no-people', 'centered'];
+  var LABELS = { 'hybrid-1': 'Hybrid 1', beige: 'Beige', people: 'People', 'no-people': 'No people', centered: 'Centered' };
+  var m = location.pathname.match(/^(.*\/)(hybrid-1|beige|people|no-people|centered)\/(.*)$/);
   if (!m) return;
   var base = m[1], cur = m[2], rest = m[3];
 

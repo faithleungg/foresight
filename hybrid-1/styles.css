@@ -749,9 +749,30 @@ main { border-left: 0; }
 .co-vision-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .co-vision-art { --glyph: #fff; }
 
-/* Home hero: looping, muted background video behind the hero area (rail sits on top) */
-.hero--video { overflow: hidden; background: #0b0f14; }
-.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); pointer-events: none; }
+/* Home hero: the coded hero (hero.js) behind the hero area (rail sits on top). Four lines frame a pair of clips,
+   cross to swap the pair, zoom, fade to one clip and open it full bleed while three claims type in. Positions are
+   set per frame by hero.js; the left line rests on the rail's divider. */
+.hero--video { overflow: hidden; background: #060606; }
+.hs { position: absolute; inset: 0; overflow: hidden; background: #060606; pointer-events: none; }
+.hs::before { /* lattice field: faint 16px dot grid */
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.055) .6px, transparent .7px); background-size: 16px 16px; background-position: 8px 8px; }
+.hs-line { position: absolute; z-index: 5; background: rgba(255,255,255,.42); opacity: 0; will-change: transform, opacity; }
+.hs-line--h { left: -10%; width: 120%; height: 1px; top: 0; }
+.hs-line--v { top: -10%; height: 120%; width: 1px; left: 0; }
+.hs-flip, .hs-solo { position: absolute; overflow: hidden; }
+.hs-face { position: absolute; inset: 0; }
+.hs-panel { position: absolute; top: 0; bottom: 0; overflow: hidden; background: #000; }
+.hs-panel--l { left: 0; }
+.hs-panel--r { right: 0; }
+.hs-solo { background: #000; visibility: hidden; opacity: 0; will-change: transform, opacity; }
+.hs video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.2) contrast(1.04); }
+.hs-panel::after, .hs-solo::after { /* film grain, ~5% */
+  content: ""; position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+.hs-claim { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 0 1.5em; opacity: 0;
+  transform: translateY(-50%); text-align: center; text-wrap: balance;
+  font-family: var(--serif); font-weight: 400; font-size: clamp(17px, 1.65vw, 26px); line-height: 1.3; letter-spacing: .005em; color: #edebe6; }
 .hero--video::after { z-index: 1; }
 .hero--video::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,.5), rgba(0,0,0,.15) 30%, rgba(0,0,0,0) 55%); } /* keeps the rail text readable over bright frames */
 
@@ -854,3 +875,16 @@ main { border-left: 0; }
 
 /* Home hero: no rail edge line over the video (Agentation note) */
 .hero--video::after { display: none; }
+
+/* Subpage heroes fill the screen exactly, so the next section doesn't peek in (svh: phones with a browser toolbar) (Agentation note) */
+.msi-hero, .cm-hero, .co-hero { min-height: 100vh; min-height: 100svh; }
+
+/* Coded home hero: contain its stacking (lines, claims) under the readability wash, and only bring the wash in once
+   the last clip has opened full bleed behind the rail; before that the rail sits over the dark field */
+.hs { z-index: 0; }
+.hero--video::before { opacity: 0; transition: opacity 1.6s ease; }
+.hero--video.is-full::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero--video::before { transition: none; } }
+
+/* Hero claims: 140% line spacing (Agentation note) */
+.hs-claim { line-height: 1.4; }
