@@ -855,11 +855,6 @@ main { border-left: 0; }
 @keyframes msi-panel-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .msi-evidence-inner > .msi-tabs-wrap .msi-panel > * { animation: none !important; } }
 
-/* "You stay in control" is timed now, not scroll-driven (main.js; Agentation note): no tall pinned track */
-.control-track { height: auto; }
-.control-sticky { position: relative; height: auto; min-height: 0; }
-.acc-item::before { background: var(--signal-ink); } /* teal timer line, like the MSI tabs */
-@media (max-width: 900px) { .control-grid .stage { flex: none; height: 300px; } }
 
 /* Accordion timer: a 3px teal bar along the top of the open step, so the progress reads (Agentation note) */
 .acc-item::before { top: -2px; height: 3px; background: var(--signal-ink); }
@@ -888,3 +883,6 @@ main { border-left: 0; }
 
 /* Hero claims: 140% line spacing (Agentation note) */
 .hs-claim { line-height: 1.4; }
+
+/* "You stay in control" progress line half a pixel thinner, 3px -> 2.5px, still centred on the rule (Agentation note) */
+.acc-item::before { top: -1.75px; height: 2.5px; }

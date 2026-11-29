@@ -935,11 +935,8 @@ return { setup: setup, render: render, manifest: manifest };
   update();
 })();
 
-/* ---------- You stay in control: timed accordion + stacking layers ----------
-   Each step runs for DWELL ms while its line fills (--fill), then the next opens and its layer drops in;
-   after the last step the extra layers lift off and it starts again (Agentation note: same auto-advance as
-   the Medical Superintelligence tabs). Pauses on hover/focus and while off screen; clicking a step jumps to it.
-   With reduced motion nothing advances on its own. */
+/* ---------- You stay in control: scroll-linked accordion + stacking layers ---------- */
+/* Scroll drives both the layers stacking and each step's 3px progress line (--fill) together (Agentation note) */
 (function () {
   var track = document.getElementById('control-track');
   if (!track) return;
@@ -948,14 +945,18 @@ return { setup: setup, render: render, manifest: manifest };
   var stack = document.getElementById('stack');
   var fit = document.getElementById('stack-fit');
   var stage = document.getElementById('stage');
-  var acc = document.getElementById('acc');
-  var N = items.length, GAP = 41.55, DROP = 240, DWELL = 8000, SETTLE = 700;
+  var N = items.length, GAP = 41.55, DROP = 240;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var step = 0, elapsed = 0, last = 0, raf = 0;
-  var hover = false, focus = false, offscreen = true;
-  var arrived = slabs.map(function (_, k) { return k === 0 ? 1 : 0; });
+  var current = -1;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function progress() {
+    var r = track.getBoundingClientRect();
+    var dist = track.offsetHeight - window.innerHeight;
+    return dist > 0 ? clamp(-r.top / dist) : 0;
+  }
 
   function fitStack() {
     var cs = getComputedStyle(stage);
@@ -965,71 +966,61 @@ return { setup: setup, render: render, manifest: manifest };
     fit.style.transform = 'scale(' + Math.max(s, 0.3) + ')';
   }
 
-  function open(k) {
-    step = k; elapsed = 0;
-    items.forEach(function (it, i) {
-      var on = i === k;
-      it.classList.toggle('is-open', on);
-      it.querySelector('.acc-head').setAttribute('aria-expanded', on ? 'true' : 'false');
+  function render() {
+    var p = progress();
+    var seg = 1 / N;
+    // Slab k arrives across the boundary into its segment; slab 0 is there from the start.
+    var arrived = slabs.map(function (_, k) {
+      if (k === 0) return 1;
+      var t = clamp((p - (k * seg - 0.10)) / 0.16);
+      return reduce ? (t > 0.5 ? 1 : 0) : ease(t);
     });
-  }
-
-  function draw() {
     var count = arrived.reduce(function (a, b) { return a + b; }, 0);
-    stack.style.transform = 'translateY(' + (-(N - count) * GAP / 2) + 'px)';   // keep the stack centred
+    // Keep the visible stack centred in the panel as it grows.
+    stack.style.transform = 'translateY(' + (-(N - count) * GAP / 2) + 'px)';
     slabs.forEach(function (el, k) {
-      var e = arrived[k], eased = 1 - Math.pow(1 - e, 3);
-      el.style.transform = 'translateY(' + (-(1 - eased) * DROP) + 'px)';
-      el.style.opacity = eased;
-      var isTop = k === step;
+      var e = arrived[k];
+      el.style.transform = 'translateY(' + (-(1 - e) * DROP) + 'px)';
+      el.style.opacity = e;
+      var isTop = k === N - 1 || arrived[k + 1] < 0.5;
       el.querySelector('.slab-label').style.opacity = isTop ? 1 : 0;
-      el.classList.toggle('is-top', isTop);   // active layer: teal (CSS)
+      el.classList.toggle('is-top', isTop);   // active layer: teal top face (CSS)
     });
+
+    var active = 0;
+    for (var k = 0; k < N; k++) if (arrived[k] >= 0.5) active = k;
     items.forEach(function (it, k) {
-      var fill = k < step ? 1 : k > step ? 0 : (reduce ? 1 : clamp(elapsed / DWELL));
+      var fill = k < active ? 1 : k > active ? 0 : clamp((p - k * seg) / seg);
       it.style.setProperty('--fill', fill.toFixed(3));
     });
-  }
-
-  function frame(t) {
-    raf = 0;
-    var dt = last ? Math.min(250, t - last) : 0; last = t;   // cap so a stalled tab doesn't skip steps
-    var paused = hover || focus || offscreen || reduce;
-    if (!paused) {
-      elapsed += dt;
-      if (elapsed >= DWELL) open((step + 1) % N);
+    if (active !== current) {
+      current = active;
+      items.forEach(function (it, k) {
+        var open = k === active;
+        it.classList.toggle('is-open', open);
+        it.querySelector('.acc-head').setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
     }
-    var moving = false;
-    arrived.forEach(function (v, k) {
-      var target = k <= step ? 1 : 0;
-      if (v !== target) {
-        arrived[k] = reduce ? target : clamp(v + (target > v ? 1 : -1) * dt / SETTLE);
-        moving = true;
-      }
-    });
-    draw();
-    if (!paused || moving) raf = requestAnimationFrame(frame);
-    else last = 0;
   }
-  function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
 
-  items.forEach(function (it, k) {
-    it.querySelector('.acc-head').addEventListener('click', function () { open(k); kick(); });
-  });
-  acc.addEventListener('pointerenter', function () { hover = true; });
-  acc.addEventListener('pointerleave', function () { hover = false; kick(); });
-  acc.addEventListener('focusin', function () { focus = true; });
-  acc.addEventListener('focusout', function () { focus = false; kick(); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { offscreen = !en[0].isIntersecting; kick(); }, { threshold: 0.3 }).observe(track);
-  } else offscreen = false;
-  window.addEventListener('resize', fitStack);
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; render(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { fitStack(); render(); });
   new ResizeObserver(fitStack).observe(stage);
 
+  // Clicking a point scrolls to its step.
+  items.forEach(function (it, k) {
+    it.querySelector('.acc-head').addEventListener('click', function () {
+      var dist = track.offsetHeight - window.innerHeight;
+      var top = track.getBoundingClientRect().top + window.scrollY;
+      var target = top + dist * (k / N + (k ? 0.1 : 0.02));
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
   fitStack();
-  open(0);
-  draw();
-  kick();
+  render();
 })();
 
 /* ---------- Emi diagram: beads flow Foresight-1 -> each card -> outcomes (mint),
