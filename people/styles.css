@@ -916,3 +916,10 @@ main { border-left: 0; }
 .rooms .room:hover .wall, .rooms .room:focus-visible .wall { fill: #000; }
 /* Room platforms: a shallow base under each room so it reads as elevated, at 60% opacity (Agentation note) */
 .rooms .platform { opacity: .6; }
+
+/* Arcs: a brighter, thicker pulse travels along each line from Foresight out to the other two rooms (Agentation note) */
+.rooms .arc-pulse { fill: none; stroke: #96dddc; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 5 200; stroke-dashoffset: 5; opacity: 0;
+  animation: arc-pulse 3.2s cubic-bezier(.45,0,.55,1) infinite; }
+.rooms .arc-pulse--2 { animation-delay: 1.6s; }
+@keyframes arc-pulse { 0% { stroke-dashoffset: 5; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rooms .arc-pulse { display: none; } }
