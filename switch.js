@@ -1,9 +1,9 @@
-/* Preview switch (not part of the site): floating Hybrid 1 / Beige / People / No people / Centered toggle.
+/* Preview switch (not part of the site): floating Video / Doctor / Doctor v2 / Hospital / Brain toggle.
    Each version lives in its own folder; this jumps to the same page and scroll position in another version. */
 (function () {
-  var VERSIONS = ['hybrid-1', 'beige', 'people', 'no-people', 'centered'];
-  var LABELS = { 'hybrid-1': 'Hybrid 1', beige: 'Beige', people: 'People', 'no-people': 'No people', centered: 'Centered' };
-  var m = location.pathname.match(/^(.*\/)(hybrid-1|beige|people|no-people|centered)\/(.*)$/);
+  var VERSIONS = ['video', 'doctor', 'doctor-v2', 'hospital', 'brain'];
+  var LABELS = { video: 'Video', doctor: 'Doctor', 'doctor-v2': 'Doctor v2', hospital: 'Hospital', brain: 'Brain' };
+  var m = location.pathname.match(/^(.*\/)(video|doctor|doctor-v2|hospital|brain)\/(.*)$/);
   if (!m) return;
   var base = m[1], cur = m[2], rest = m[3];
 
