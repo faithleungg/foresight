@@ -22,7 +22,9 @@
     for (var k = 0; k < N; k++) {
       // cubic: leaves the node shallow and bends down to land upright, echoing the limb's curve on every line (Agentation note)
       var i = k - (N - 1) / 2, dx = i * spread * (1 + Math.abs(i) * .04), ex = ax + dx, ey = H * 1.05, h = ey - ay;
-      cur.push([ex, ey, ax + dx * .6, ay + h * .12, ex, ay + h * .5, i]);
+      // every line is the same curve stretched sideways (x ∝ dx at every height), so they stay evenly spaced and never
+      // cross; that shared curve leaves the node a little flatter than before for a touch more curve at the top (Agentation note)
+      cur.push([ex, ey, ax + dx * .7, ay + h * .09, ex, ay + h * .5, i]);
     }
     // the limb's two halves are paths too, node out to each screen edge, so points can be sent along the edge (Agentation note)
     var R = Math.max(W, H) * 1.15, A = Math.asin(Math.min(.999, (W / 2 + 24) / R));
