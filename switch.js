@@ -1,9 +1,9 @@
-/* Preview switch (not part of the site): floating Brain light v2 / Lobby / Lab / Lagoon / Bench / Tablet / Corridor / Mayo / Glass / Video toggle.
+/* Preview switch (not part of the site): floating Horizon / Horizon v2 / Horizon v7 / Video toggle.
    Each version lives in its own folder; this jumps to the same page and scroll position in another version. */
 (function () {
-  var VERSIONS = ['brain-light-v2', 'lobby', 'lab', 'lagoon', 'bench', 'tablet', 'corridor', 'mayo', 'glass', 'video'];
-  var LABELS = { 'brain-light-v2': 'Brain light v2', 'lobby': 'Lobby', 'lab': 'Lab', 'lagoon': 'Lagoon', 'bench': 'Bench', 'tablet': 'Tablet', 'corridor': 'Corridor', 'mayo': 'Mayo', 'glass': 'Glass', 'video': 'Video' };
-  var m = location.pathname.match(/^(.*\/)(brain-light-v2|lobby|lab|lagoon|bench|tablet|corridor|mayo|glass|video)\/(.*)$/);
+  var VERSIONS = ['horizon', 'horizon-v2', 'horizon-v7', 'video'];
+  var LABELS = { 'horizon': 'Horizon', 'horizon-v2': 'Horizon v2', 'horizon-v7': 'Horizon v7', 'video': 'Video' };
+  var m = location.pathname.match(/^(.*\/)(horizon|horizon-v2|horizon-v7|video)\/(.*)$/);
   if (!m) return;
   var base = m[1], cur = m[2], rest = m[3];
 

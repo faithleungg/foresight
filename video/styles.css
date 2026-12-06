@@ -617,7 +617,7 @@ main {
    "Foresight BG · Dappled" shader on one fixed canvas behind the page; light bands are
    transparent over it, dark bands paint black (and carry that black under the rail).
    ===================================================================================== */
-body { background: #fefdfa; }
+body { background: #fff; }
 .paper-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 main { border-left: 0; }
 
@@ -649,7 +649,7 @@ main { border-left: 0; }
 .wordmark.on-light, .index-links a.on-light, .demo.on-light { color: #212121; }
 .index-links a.on-light:hover, .index-links a.on-light.is-current { color: #3f7f7e; }
 @media (max-width: 900px) {
-  .rail.on-light { --rail-wash: 254,253,250; }
+  .rail.on-light { --rail-wash: 255,255,255; }
   .msi-hero::after, .cm-hero::after, .co-hero::after { display: none; }
 }
 
@@ -677,7 +677,7 @@ main { border-left: 0; }
 
 /* "Never finished" loop graphic in light mode: whites and greys; yellow and teal beads darkened for contrast (Agentation note) */
 .tone-light .lp {
-  --teal: #2f7f7d; --lp-bg: #fefdfa; --line-art: #212121;
+  --teal: #2f7f7d; --lp-bg: #fff; --line-art: #212121;
   color: #212121;
 }
 .tone-light .lp-line { stroke: #b5b5b5; }
@@ -896,3 +896,7 @@ main { border-left: 0; }
 
 /* Nav: the square marker shows on hover too, not just for the current page */
 .index-links a:hover::before, .index-links a:focus-visible::before { opacity: 1; }
+/* All views: white ground, no beige paper (the dappled paper canvas is removed from the pages) */
+body { background: #fff; }
+/* accordion progress line lighter: 1.5px (was 2.5px), same centre on the rule (Agentation note) */
+.acc-item::before { top: -1.25px; height: 1.5px; }
