@@ -1151,3 +1151,30 @@ return { setup: setup, render: render, manifest: manifest };
 })();
 
 
+
+/* Email links: many visitors have no default mail app (webmail only), so a bare mailto: can do nothing.
+   Clicking copies the address and shows a short "Email copied" note under the link; the mailto still
+   goes through, so anyone with a mail app also gets a new message. */
+(function () {
+  function note(a, text) {
+    var n = a.querySelector('.copy-note');
+    if (!n) { n = document.createElement('span'); n.className = 'copy-note'; n.setAttribute('role', 'status'); n.setAttribute('aria-live', 'polite'); a.appendChild(n); }
+    n.textContent = text;
+    clearTimeout(n._t); n.classList.add('is-on');
+    n._t = setTimeout(function () { n.classList.remove('is-on'); }, 2200);
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); } finally { t.remove(); }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    copy(addr).then(function () { note(a, '[ Email copied ]'); }, function () { note(a, addr); });
+  });
+})();
