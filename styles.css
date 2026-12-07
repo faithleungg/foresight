@@ -1168,8 +1168,8 @@ body { background: #fff; }
 .msi-improve-text .msi-demo { align-self: flex-start; margin-top: 8px; color: #212121; font-family: var(--sans); font-size: 16px; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
 .msi-improve-text .msi-demo .bracket path { stroke: #212121; }
 .msi-improve-text > p:not(.eyebrow) { font-size: 18px; line-height: 1.5; }
-/* "Email copied" note under email links (main.js): small mono label, fades in and out; sits below because Contact is at the far right of the footer */
-a[href^="mailto:"] { position: relative; }
+/* "Email copied" / "Number copied" note under email and phone links (main.js): small mono label, fades in and out; sits below because Contact is at the far right of the footer */
+a[href^="mailto:"], a[href^="tel:"] { position: relative; }
 .copy-note { position: absolute; right: 0; top: calc(100% + 4px); transform: translateY(-4px); white-space: nowrap; pointer-events: none;
   font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .48px; text-transform: uppercase; color: currentColor;
   opacity: 0; transition: opacity .2s ease, transform .2s ease; }

@@ -1152,9 +1152,10 @@ return { setup: setup, render: render, manifest: manifest };
 
 
 
-/* Email links: many visitors have no default mail app (webmail only), so a bare mailto: can do nothing.
-   Clicking copies the address and shows a short "Email copied" note under the link; the mailto still
-   goes through, so anyone with a mail app also gets a new message. */
+/* Email and phone links. Many visitors have no default mail app (webmail only), so a bare mailto: can do nothing:
+   clicking copies the address and shows a short "Email copied" note under the link, and the mailto still goes
+   through for anyone with a mail app. Phone links open the dialer on phones (coarse pointer); on computers,
+   which usually can't place calls, the click copies the number and shows "Number copied" instead. */
 (function () {
   function note(a, text) {
     var n = a.querySelector('.copy-note');
@@ -1171,10 +1172,19 @@ return { setup: setup, render: render, manifest: manifest };
       try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); } finally { t.remove(); }
     });
   }
+  var phone = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
     if (!a) return;
-    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    var href = a.getAttribute('href');
+    if (href.indexOf('tel:') === 0) {
+      if (phone) return; // let the phone open its dialer
+      e.preventDefault();
+      var num = (a.textContent.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/) || [href.slice(4)])[0];
+      copy(num).then(function () { note(a, '[ Number copied ]'); }, function () { note(a, num); });
+      return;
+    }
+    var addr = decodeURIComponent(href.slice(7).split('?')[0]);
     copy(addr).then(function () { note(a, '[ Email copied ]'); }, function () { note(a, addr); });
   });
 })();
