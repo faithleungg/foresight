@@ -1,9 +1,9 @@
-/* Preview switch (not part of the site): floating Horizon / Horizon v2 / Horizon v7 / Video toggle.
+/* Preview switch (not part of the site): floating Horizon / Horizon, no title line toggle.
    Each version lives in its own folder; this jumps to the same page and scroll position in another version. */
 (function () {
-  var VERSIONS = ['horizon', 'horizon-v2', 'horizon-v7', 'video'];
-  var LABELS = { 'horizon': 'Horizon', 'horizon-v2': 'Horizon v2', 'horizon-v7': 'Horizon v7', 'video': 'Video' };
-  var m = location.pathname.match(/^(.*\/)(horizon|horizon-v2|horizon-v7|video)\/(.*)$/);
+  var VERSIONS = ['horizon', 'horizon-no-line'];
+  var LABELS = { 'horizon': 'Horizon', 'horizon-no-line': 'Horizon, no title line' };
+  var m = location.pathname.match(/^(.*\/)(horizon|horizon-no-line)\/(.*)$/);
   if (!m) return;
   var base = m[1], cur = m[2], rest = m[3];
 

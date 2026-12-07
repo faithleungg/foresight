@@ -1113,3 +1113,52 @@ body { background: #fff; }
 .hero-tagline .hero-sub + .hero-demo { margin-top: 32px; margin-bottom: -8px; }
 /* accordion progress line lighter: 1.5px (was 2.5px), same centre on the rule (Agentation note) */
 .acc-item::before { top: -1.25px; height: 1.5px; }
+/* Horizon v2: longer two-sentence description wraps to a balanced block instead of one line (Agentation note) */
+.hero-tagline .hero-sub { max-width: 36em; white-space: normal; text-wrap: balance; }
+@media (min-width: 1000px) { .hero-tagline .hero-sub { max-width: 44em; white-space: normal; } }
+/* Horizon: Company hero photo anchored to its top edge, and the top bar's frost lightened on the Company page, so the speaker's head is never lost under the nav (Agentation note) */
+.co-hero { background-position: center top; }
+@media (min-width: 901px) {
+  body:has(.co-hero) .rail::before { background: rgba(var(--rail-wash), .2); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+}
+/* Horizon: Enrollment / Monthly Care / Documentation tiles match Horizon v2: UI mockups over soft photos with a 40% black overlay, replacing the shader (Agentation note) */
+.cm-tile-art { position: relative; aspect-ratio: 344 / 340; border-radius: 4px; overflow: hidden; background: #000; }
+.cm-item--tile .cm-tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; border: 0; background: none; }
+.cm-item--tile .cm-tile-art .cm-tile-bg { z-index: 0; object-fit: cover; }
+.cm-item--tile .cm-tile-art .cm-tile-bg[src*="clinicians-bench"], .cm-item--tile .cm-tile-art .cm-tile-bg[src*="waiting-room"] { filter: blur(10px); transform: scale(1.08); }
+.cm-tile-art::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.4); pointer-events: none; }
+.cm-item--tile .cm-tile-art .cm-tile-ui { z-index: 2; object-fit: cover; object-position: center top; filter: drop-shadow(0 8px 24px rgba(0,0,0,.22)); }
+/* Horizon: Company hero lede widened to sit on two balanced lines (Agentation note) */
+.co-hero .msi-lede { max-width: 880px; text-wrap: balance; }
+/* Horizon: Superintelligence models band gets more air above and below (61/64px -> 120px) (Agentation note) */
+@media (min-width: 901px) { .msi-models { padding-top: 120px; padding-bottom: 120px; } }
+/* Horizon: models caption up to 18px body size, measure widened to keep its shape (Agentation note) */
+.msi-models-cap { font-size: 18px; max-width: 520px; }
+/* Horizon: Foresight and Hospital pill labels down to 18px (was 20px) (Agentation note) */
+@media (min-width: 901px) { .lp-pill__text strong { font-size: 18px; } }
+/* Horizon: hero description narrowed to three balanced lines so it sits closer under the title (Agentation note) */
+@media (min-width: 1000px) { .hero-tagline .hero-sub { max-width: 30em; } }
+/* Horizon: way-card descriptions on two balanced lines (column 315px -> 360px) (Agentation note) */
+.way-foot { width: 360px; }
+.way-foot p { text-wrap: balance; }
+/* Horizon: top nav links spaced 28px apart (was 24px) (Agentation note) */
+.index-links { gap: 28px; }
+/* Horizon: hero description's opening sentence in medium weight, same colour and size (Agentation note) */
+.hero-tagline .hero-sub .hero-sub-lead { font-weight: 500; color: inherit; }
+/* Horizon: models caption lifted 24px; the diagram below stays put (Agentation note) */
+@media (min-width: 901px) { .msi-models-cap { margin-top: -24px; margin-bottom: 24px; } }
+/* Horizon: training section top padding 80px (was 64px) (Agentation note) */
+@media (min-width: 901px) { .msi-training { padding-top: 80px; } }
+/* Horizon: Foresight and Hospital pills slimmer, 62px -> 50px tall (icon capsule 44 -> 36px, tighter padding) (Agentation note) */
+@media (min-width: 901px) {
+  .lp-pill { padding: 6px 22px 6px 6px; gap: 12px; }
+  .lp-pill__icon { width: 52px; height: 36px; }
+}
+/* Horizon: over the home hero the top bar drops its frost, so the title-facing dome line shows right up to the top edge (Agentation note) */
+@media (min-width: 901px) {
+  body:has(.hero--horizon) .rail.over-hero::before { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Horizon: top nav links 16px, 32px apart (Agentation note) */
+@media (min-width: 901px) { .index-links { font-size: 16px; gap: 32px; } }
+/* Horizon: top-bar Book a demo label 16px (Agentation note) */
+@media (min-width: 901px) { .rail .demo { font-size: 16px; } }

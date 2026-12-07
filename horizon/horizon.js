@@ -9,10 +9,12 @@
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var GROUND = '#fff';
-  var S = { W: 0, H: 0, parts: [], vis: [], hover: null, bounce: -1e9, la: [], lp: [] };
+  var S = { W: 0, H: 0, parts: [], vis: [], hover: null, bounce: -1e9, la: [], lp: [], out: [], side: 1 };
+  var OUT = 5200; // ms for a point to run the Foresight line from the node to its end
   var N = 9, HIT = 16, BOUNCE = 420;
   // one source per meridian, then the limb's two halves (top, bottom on screen)
-  var LABELS = ['Radiology', 'Pathology', 'Neurology', 'Lab results', 'Clinical notes', 'Vitals', 'Medications', 'Cardiology', 'Procedures', 'Oncology', 'Pediatrics'];
+  var LABELS = ['Imaging', 'Pathology reports', 'Genomics', 'Lab results', 'Clinical notes', 'Vitals', 'ECGs', 'Medications', 'Procedures']; // v2's set on the nine meridians; the limb halves stay unlabelled (Agentation note)
+  function cap(t) { return t.toUpperCase().replace('ECGS', 'ECGs'); } // caps, but ECGs keeps its lower-case plural
   var FONT = '500 11px "Geist Mono", ui-monospace, Menlo, monospace';
   // the paths, by how far each is squeezed from the limb circle: nine meridians, then the limb halves (f = -1, 1)
   var F = [];
@@ -35,6 +37,10 @@
     S.thMax = Math.acos(Math.max(-1, Math.min(1, (S.cy - H) / S.R))); // where the limb leaves the right edge of the screen
   }
   function mp(f, th) { return [S.ax + f * S.R * Math.sin(th), S.cy - S.R * Math.cos(th)]; }   // virtual frame
+  // the Foresight line, in the virtual frame: a circle of radius R2 whose top (screen: rightmost point) is the node;
+  // th runs 0 at the node to pi/2 at either end, side picks the half (screen: up or down)
+  function fl(side, th) { return [S.ax + side * S.R2 * Math.sin(th), S.ay - S.R2 + S.R2 * Math.cos(th)]; }
+  function send(t, vis) { if (S.out.length < 80) S.out.push({ t0: t, side: (S.side = -S.side), vis: vis }); }
   function toScreen(v) { return [v[1], S.H - v[0]]; }
   function toVirtual(x, y) { return [S.H - y, x]; }
   function nearest(x, y) {
@@ -71,7 +77,7 @@
     // ambient points, always climbing; one reaching the node bounces the square (unless a bounce is already running)
     for (var n = 0; n < S.parts.length; n++) {
       var p = S.parts[n], u = 1 - ((t / 10000 * p.sp + p.off) % 1), a = 1 - u, xy = mp(F[p.k], u * thMax);
-      if (p.pu !== undefined && u > p.pu + .5 && t - S.bounce >= BOUNCE) S.bounce = t;
+      if (p.pu !== undefined && u > p.pu + .5) { if (t - S.bounce >= BOUNCE) S.bounce = t; send(t, false); }
       p.pu = u;
       c.fillStyle = 'rgba(25,26,23,' + ((.15 + .7 * a) * Math.min(1, u * 8)) + ')';
       c.beginPath(); c.arc(xy[0], xy[1], 1.6, 0, 7); c.fill();
@@ -79,12 +85,30 @@
     // points the visitor added: white with an ink stroke, a touch larger, climbing at the same pace as the ambient ones
     for (var m = S.vis.length - 1; m >= 0; m--) {
       var q = S.vis[m], vu = q.u0 - (t - q.t0) / 10000 * q.sp;
-      if (vu <= 0) { S.vis.splice(m, 1); if (t - S.bounce >= BOUNCE) S.bounce = t; continue; }
+      if (vu <= 0) { S.vis.splice(m, 1); if (t - S.bounce >= BOUNCE) S.bounce = t; send(t, true); continue; }
       var vxy = mp(F[q.k], vu * thMax);
       // visitor points as in Horizon v2 and v6: white fill with a thin ink stroke, radius 3 (Agentation note)
       c.beginPath(); c.arc(vxy[0], vxy[1], 3, 0, 7);
       c.fillStyle = '#fff'; c.fill();
       c.strokeStyle = 'rgba(25,26,23,' + (.6 + .4 * (1 - vu)) + ')'; c.lineWidth = 1; c.stroke();
+    }
+    // the Foresight line (Agentation note): a single dome facing the other way, toward the title, its tip on the node;
+    // every point that reaches the node carries on along it, alternating halves, and fades as it goes
+    var R2 = S.R2, fg = c.createLinearGradient(0, ay, 0, ay - R2);
+    fg.addColorStop(0, 'rgba(25,26,23,.6)'); fg.addColorStop(1, 'rgba(25,26,23,0)');
+    c.save(); c.strokeStyle = fg; c.lineWidth = 1;
+    c.beginPath(); c.arc(ax, ay - R2, R2, 0, Math.PI); c.stroke(); c.restore();
+    for (var o = S.out.length - 1; o >= 0; o--) {
+      var ob = S.out[o], op = (t - ob.t0) / OUT;
+      if (op >= 1 || op < 0) { S.out.splice(o, 1); continue; }
+      var oth = op * Math.PI / 2, oxy = fl(ob.side, oth), oa = 1 - op;
+      c.beginPath();
+      if (ob.vis) {
+        c.arc(oxy[0], oxy[1], 3, 0, 7); c.fillStyle = 'rgba(255,255,255,' + oa + ')'; c.fill();
+        c.strokeStyle = 'rgba(25,26,23,' + oa + ')'; c.lineWidth = 1; c.stroke();
+      } else {
+        c.arc(oxy[0], oxy[1], 1.6, 0, 7); c.fillStyle = 'rgba(25,26,23,' + (.85 * oa) + ')'; c.fill();
+      }
     }
     // the node square: a small bounce, about 15% larger and back over 420ms
     var bp = (t - S.bounce) / BOUNCE, sq = 9 * (bp >= 0 && bp < 1 ? 1 + .15 * Math.sin(Math.PI * bp) : 1);
@@ -97,8 +121,8 @@
     for (var L = 0; L < F.length; L++) {
       var on = S.hover && S.hover.k === L, tgt = on ? 1 : 0;
       S.la[L] = reduce ? tgt : (S.la[L] || 0) + (tgt - (S.la[L] || 0)) * .18;
-      if (S.la[L] < .01) continue;
-      var txt = '[ ' + LABELS[L].toUpperCase() + ' ]', tw = c.measureText(txt).width;
+      if (S.la[L] < .01 || !LABELS[L]) continue;
+      var txt = '[ ' + cap(LABELS[L]) + ' ]', tw = c.measureText(txt).width;
       if (on) {
         var sp2 = toScreen(mp(F[L], S.hover.u * thMax)), cx = sp2[0] + 16 + 6 + tw / 2;
         if (cx + tw / 2 + 12 > S.W) cx = sp2[0] - 16 - 6 - tw / 2;   // flip to the left near the right edge
@@ -123,6 +147,8 @@
     // earlier rule: 80px right of the title block, between 30% and 55% of the width
     var tg = cv.parentNode.querySelector('.hero-tagline');
     S.nx = w > 900 ? w * 2 / 3 : (tg ? Math.max(w * .3, Math.min(w * .55, tg.getBoundingClientRect().right - cv.getBoundingClientRect().left + 80)) : 0);
+    // the Foresight line's radius: 62% of the hero height, so the dome runs off the top and bottom (Agentation note)
+    S.R2 = h * .62;
     geom();
     frame(reduce ? 4200 : now);
   }

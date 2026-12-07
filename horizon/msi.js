@@ -68,11 +68,17 @@ if (lp) {
     const lx = W * 0.11, rx = W * 0.89, a = H * 0.28, b = H * 0.73;
     lanes[0].setAttribute('d', `M${lx} ${a}V${b}`);
     heads[0].setAttribute('d', `M${lx - 5} ${b - 4}L${lx} ${b + 4}L${lx + 5} ${b - 4}`);
+    // the SHIPS lane breaks exactly around its label box, so the line meets the box top and bottom (Agentation note)
+    const shipsLabel = lp.querySelector('.lp-lanelabel--l');
+    if (shipsLabel) {
+      const lh = shipsLabel.offsetHeight, boxTop = H / 2 - lh / 2, boxBot = H / 2 + lh / 2;
+      lanes[0].style.strokeDasharray = `${Math.max(0, boxTop - a)} ${lh} ${b - boxBot + 8}`;
+    }
     lanes[1].setAttribute('d', `M${rx} ${b}V${a}`);
     heads[1].setAttribute('d', `M${rx - 5} ${a + 4}L${rx} ${a - 4}L${rx + 5} ${a + 4}`);
     const ys = STOPS.map((f) => H * f);
     [[x0, ys[0]], [x0, ys[1]], [x1, ys[2]], [x1, ys[1]], [x1, ys[0]]].forEach(([x, y], i) => { nodes[i].setAttribute('x', x - 3); nodes[i].setAttribute('y', y - 3); });
-    const gw = W < 560 ? 6 : 12; // short gate so the WRITTEN BAR label lines up with the other tags
+    const gw = W < 560 ? 4 : 7; // short gate (shortened again, Agentation note) so the WRITTEN BAR label lines up with the other tags
     gate.setAttribute("d", `M${x0 - gw} ${ys[2]}H${x0 + gw}`);
     // Ship beads pause at the written bar: find its fraction along the path.
     const L = ship.getTotalLength();
