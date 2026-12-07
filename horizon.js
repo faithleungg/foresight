@@ -58,12 +58,12 @@
     c.fillStyle = GROUND; c.fillRect(0, 0, S.W, S.H);
     c.save(); c.translate(0, S.H); c.rotate(-Math.PI / 2);
     var ax = S.ax, ay = S.ay, R = S.R, cy = S.cy, thMax = S.thMax;
-    c.save(); c.strokeStyle = 'rgba(25,26,23,.5)'; c.lineWidth = .8;
+    c.save(); c.strokeStyle = '#000'; c.lineWidth = 1; // dome rim solid black for contrast (Agentation note)
     c.beginPath(); c.arc(ax, cy, R, Math.PI, Math.PI * 2); c.stroke(); c.restore();
     for (var k = 0; k < N; k++) {
       var lg = c.createLinearGradient(0, ay, 0, H);
-      lg.addColorStop(0, 'rgba(25,26,23,.6)'); lg.addColorStop(1, 'rgba(25,26,23,0)');
-      c.strokeStyle = lg; c.lineWidth = F[k] === 0 ? 1 : .8;
+      lg.addColorStop(0, '#000'); lg.addColorStop(1, 'rgba(0,0,0,.2)'); // dome lines black, fading less (Agentation note)
+      c.strokeStyle = lg; c.lineWidth = 1;
       c.beginPath();
       for (var sI = 0; sI <= 64; sI++) { var pp = mp(F[k], thMax * sI / 64); if (sI) c.lineTo(pp[0], pp[1]); else c.moveTo(pp[0], pp[1]); }
       c.stroke();
@@ -72,14 +72,14 @@
     if (S.hover) {
       var h = mp(F[S.hover.k], S.hover.u * thMax), hp = (t % 2000) / 2000, he = 1 - (1 - hp) * (1 - hp);
       // hover dot: white fill, ink stroke, no halo (Agentation note)
-      c.beginPath(); c.arc(h[0], h[1], 3.5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#191a17'; c.lineWidth = 1; c.stroke();
+      c.beginPath(); c.arc(h[0], h[1], 3.5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#000'; c.lineWidth = 1; c.stroke();
     }
     // ambient points, always climbing; one reaching the node bounces the square (unless a bounce is already running)
     for (var n = 0; n < S.parts.length; n++) {
       var p = S.parts[n], u = 1 - ((t / 10000 * p.sp + p.off) % 1), a = 1 - u, xy = mp(F[p.k], u * thMax);
       if (p.pu !== undefined && u > p.pu + .5) { if (t - S.bounce >= BOUNCE) S.bounce = t; send(t, false); }
       p.pu = u;
-      c.fillStyle = 'rgba(25,26,23,' + ((.15 + .7 * a) * Math.min(1, u * 8)) + ')';
+      c.fillStyle = 'rgba(0,0,0,' + ((.45 + .55 * a) * Math.min(1, u * 8)) + ')';
       c.beginPath(); c.arc(xy[0], xy[1], 1.6, 0, 7); c.fill();
     }
     // points the visitor added: white with an ink stroke, a touch larger, climbing at the same pace as the ambient ones
@@ -90,12 +90,12 @@
       // visitor points as in Horizon v2 and v6: white fill with a thin ink stroke, radius 3 (Agentation note)
       c.beginPath(); c.arc(vxy[0], vxy[1], 3, 0, 7);
       c.fillStyle = '#fff'; c.fill();
-      c.strokeStyle = 'rgba(25,26,23,' + (.6 + .4 * (1 - vu)) + ')'; c.lineWidth = 1; c.stroke();
+      c.strokeStyle = '#000'; c.lineWidth = 1; c.stroke();
     }
     // the Foresight line (Agentation note): a single dome facing the other way, toward the title, its tip on the node;
     // every point that reaches the node carries on along it, alternating halves, and fades as it goes
     var R2 = S.R2, fg = c.createLinearGradient(0, ay, 0, ay - R2);
-    fg.addColorStop(0, 'rgba(25,26,23,.6)'); fg.addColorStop(1, 'rgba(25,26,23,0)');
+    fg.addColorStop(0, '#000'); fg.addColorStop(1, 'rgba(0,0,0,.2)');
     c.save(); c.strokeStyle = fg; c.lineWidth = 1;
     c.beginPath(); c.arc(ax, ay - R2, R2, 0, Math.PI); c.stroke(); c.restore();
     for (var o = S.out.length - 1; o >= 0; o--) {
@@ -105,14 +105,14 @@
       c.beginPath();
       if (ob.vis) {
         c.arc(oxy[0], oxy[1], 3, 0, 7); c.fillStyle = 'rgba(255,255,255,' + oa + ')'; c.fill();
-        c.strokeStyle = 'rgba(25,26,23,' + oa + ')'; c.lineWidth = 1; c.stroke();
+        c.strokeStyle = 'rgba(0,0,0,' + oa + ')'; c.lineWidth = 1; c.stroke();
       } else {
-        c.arc(oxy[0], oxy[1], 1.6, 0, 7); c.fillStyle = 'rgba(25,26,23,' + (.85 * oa) + ')'; c.fill();
+        c.arc(oxy[0], oxy[1], 1.6, 0, 7); c.fillStyle = 'rgba(0,0,0,' + oa + ')'; c.fill();
       }
     }
     // the node square: a small bounce, about 15% larger and back over 420ms
     var bp = (t - S.bounce) / BOUNCE, sq = 9 * (bp >= 0 && bp < 1 ? 1 + .15 * Math.sin(Math.PI * bp) : 1);
-    c.fillStyle = '#191a17'; c.beginPath(); // node square with rounded corners, radius 28% of its side (Agentation note)
+    c.fillStyle = '#000'; c.beginPath(); // node square with rounded corners, radius 28% of its side (Agentation note)
     if (c.roundRect) c.roundRect(ax - sq / 2, ay - sq / 2, sq, sq, sq * .28); else c.rect(ax - sq / 2, ay - sq / 2, sq, sq);
     c.fill();
     c.restore();
@@ -132,7 +132,7 @@
       var lp = S.lp[L]; if (!lp) continue;
       c.globalAlpha = S.la[L];
       c.fillStyle = '#fff'; c.fillRect(lp[0] - tw / 2 - 6, lp[1] - 9, tw + 12, 18);
-      c.fillStyle = '#191a17'; c.fillText(txt, lp[0], lp[1]);
+      c.fillStyle = '#000'; c.fillText(txt, lp[0], lp[1]);
       c.globalAlpha = 1;
     }
   }
