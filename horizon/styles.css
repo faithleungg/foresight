@@ -1162,3 +1162,9 @@ body { background: #fff; }
 @media (min-width: 901px) { .index-links { font-size: 16px; gap: 32px; } }
 /* Horizon: top-bar Book a demo label 16px (Agentation note) */
 @media (min-width: 901px) { .rail .demo { font-size: 16px; } }
+/* Hero description text in black (Agentation note) */
+.hero-tagline .hero-sub { color: #000; }
+/* MSI "Continuously improving": Book a demo under the description, as in the hero (Agentation note) */
+.msi-improve-text .msi-demo { align-self: flex-start; margin-top: 8px; color: #212121; font-family: var(--sans); font-size: 16px; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
+.msi-improve-text .msi-demo .bracket path { stroke: #212121; }
+.msi-improve-text > p:not(.eyebrow) { font-size: 18px; line-height: 1.5; }
