@@ -1028,8 +1028,7 @@ return { setup: setup, render: render, manifest: manifest };
 (function () {
   var inners = document.querySelectorAll('.emi-inner');
   if (!inners.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // still: wires drawn, beads stay hidden
   var NS = 'http://www.w3.org/2000/svg';
   var FWD = 7000, REST = 1000, BACK = 7000, TRAIN = 2, GAP = 0.03; // two equal beads per route, close together (Agentation notes)
   var CYCLE = FWD + REST + BACK + REST;
@@ -1055,6 +1054,7 @@ return { setup: setup, render: render, manifest: manifest };
     svg.setAttribute('class', 'emi-flow');
     svg.setAttribute('aria-hidden', 'true');
     inner.insertBefore(svg, inner.firstChild);
+    inner.classList.add('has-wires'); // the HTML wire pieces step aside for the drawn ones
     var paths = [], beads = [];
 
     function build() {
@@ -1072,6 +1072,20 @@ return { setup: setup, render: render, manifest: manifest };
       var busBack = R(rows[2].querySelector('.bus')).cy;
       var loop = R(inner.querySelector('.loop'));
       var x0 = orch.cx;
+      // the visible wires (Agentation notes): each network is ONE path, so joints are continuous at any pixel density
+      // (the HTML pieces they replace snapped to the pixel grid separately). Centred on half pixels for a crisp 1px line.
+      function px(v) { return Math.floor(v) + .5; }
+      var wx0 = px(x0), wOut = px(busOut), wBack = px(busBack), dOut = '', dBack = '';
+      for (var w = 0; w < cells.length; w++) {
+        var cx = R(cells[w]).cx, wx = Math.abs(cx - x0) < 2 ? wx0 : px(cx), wc = R(cards[w]); // the middle line shares the trunk's exact x, so the intersection has no 1px jog
+        dOut += rounded([[wx0, orch.b], [wx0, wOut], [wx, wOut], [wx, wc.t]], 14.84) + ' ';
+        dBack += rounded([[wx, wc.b], [wx, wBack], [wx0, wBack], [wx0, loop.t]], 14.84) + ' ';
+      }
+      [['emi-wire', dOut], ['emi-wire emi-wire--m', dBack]].forEach(function (wd) {
+        var wp = document.createElementNS(NS, 'path');
+        wp.setAttribute('class', wd[0]); wp.setAttribute('d', wd[1]); wp.setAttribute('fill', 'none');
+        svg.appendChild(wp);
+      });
       for (var i = 0; i < cells.length; i++) {
         var xi = R(cells[i]).cx, card = R(cards[i]);
         var pts = [[x0, orch.b], [x0, busOut], [xi, busOut], [xi, card.t], [xi, card.b], [xi, busBack], [x0, busBack], [x0, loop.t]];
@@ -1084,7 +1098,7 @@ return { setup: setup, render: render, manifest: manifest };
         for (var k = 0; k < TRAIN; k++) {
           var c = document.createElementNS(NS, 'circle');
           c.setAttribute('r', 2.6); // both beads the same size (Agentation note)
-          c.setAttribute('class', 'emi-bead');
+          c.setAttribute('class', 'emi-bead'); c.style.opacity = 0;
           svg.appendChild(c);
           beads.push({ c: c, p: i, k: k });
         }
@@ -1111,7 +1125,7 @@ return { setup: setup, render: render, manifest: manifest };
       });
       raf = requestAnimationFrame(frame);
     }
-    function kick() { if (visible && !raf) raf = requestAnimationFrame(frame); }
+    function kick() { if (visible && !raf && !reduce) raf = requestAnimationFrame(frame); }
 
     build();
     if ('ResizeObserver' in window) new ResizeObserver(build).observe(inner);
@@ -1186,5 +1200,57 @@ return { setup: setup, render: render, manifest: manifest };
     }
     var addr = decodeURIComponent(href.slice(7).split('?')[0]);
     copy(addr).then(function () { note(a, 'Copied'); }, function () { note(a, addr); });
+  });
+})();
+
+/* Phone menu (Agentation note): at 900px and narrower the top bar's Book a demo gives way to a three-line menu button.
+   It opens a black panel from the right with the three pages and Book a demo in one column. Esc, the close button,
+   the dimmed backdrop or any link closes it. Built here so all four pages get the same menu. */
+(function () {
+  var rail = document.querySelector('.rail'), links = document.querySelector('.rail .index-links'), demo = document.querySelector('.rail .demo');
+  if (!rail || !links) return;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'menu-panel');
+  // drawn as one SVG on whole-pixel rows so all three lines render at the same weight (Agentation note)
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+  rail.appendChild(btn);
+
+  var back = document.createElement('div'); back.className = 'menu-backdrop';
+  var panel = document.createElement('div');
+  panel.className = 'menu-panel'; panel.id = 'menu-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu');
+  panel.innerHTML = '<button type="button" class="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="4.5"/><path d="M15.5 8v8"/></svg></button><nav class="menu-links" aria-label="Pages"></nav>';
+  var nav = panel.querySelector('.menu-links');
+  Array.prototype.forEach.call(links.querySelectorAll('a'), function (a) {
+    var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent;
+    if (a.classList.contains('is-current')) { c.className = 'is-current'; c.setAttribute('aria-current', 'page'); }
+    nav.appendChild(c);
+  });
+  if (demo) { var d = demo.cloneNode(true); d.className = 'demo menu-demo'; d.removeAttribute('id'); nav.appendChild(d); }
+  document.body.appendChild(back); document.body.appendChild(panel);
+
+  function set(open) {
+    document.documentElement.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) panel.querySelector('.menu-close').focus(); else if (panel.contains(document.activeElement)) btn.focus();
+  }
+  btn.addEventListener('click', function () { set(true); });
+  panel.querySelector('.menu-close').addEventListener('click', function () { set(false); });
+  back.addEventListener('click', function () { set(false); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('menu-open')) set(false); });
+  var wide = window.matchMedia('(min-width: 901px)');
+  (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function (m) { if (m.matches) set(false); });
+})();
+
+/* Models diagram on narrow screens (Agentation note): when it's wider than the screen it starts centred on Foresight-1,
+   and visitors can swipe left or right to see the rest. Re-centres on resize until the visitor scrolls it themselves. */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.emi-inner'), function (inner) {
+    var sc = inner.parentNode, touched = false;
+    function centre() { if (!touched && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { sc.addEventListener(ev, function () { touched = true; }, { passive: true }); });
+    centre();
+    window.addEventListener('load', centre);
+    if ('ResizeObserver' in window) new ResizeObserver(centre).observe(sc);
   });
 })();
