@@ -1169,11 +1169,12 @@ body { background: #fff; }
 .msi-improve-text .msi-demo .bracket path { stroke: #212121; }
 .msi-improve-text > p:not(.eyebrow) { font-size: 18px; line-height: 1.5; }
 
-/* "Copied" note under email and phone links (main.js): small mono label, fades in and out. Left-aligned under the link (footer Contact); under the Care Management Call us button it lines up with the right edge */
+/* "Copied" note under email and phone links (main.js): small mono label, fades in and out. Left-aligned under the link (footer Contact); beside the Care Management Call us button it sits to the right */
 a[href^="mailto:"], a[href^="tel:"] { position: relative; }
 .copy-note { position: absolute; left: 0; top: calc(100% + 4px); transform: translateY(-4px); white-space: nowrap; pointer-events: none;
   font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .48px; text-transform: uppercase; color: currentColor;
   opacity: 0; transition: opacity .2s ease, transform .2s ease; }
 .copy-note.is-on { opacity: .6; transform: translateY(0); } /* the link's own colour, softened: reads on the black footer */
-a[href^="tel:"] .copy-note { left: auto; right: 0; }
+a[href^="tel:"] .copy-note { left: calc(100% + 16px); top: 50%; transform: translate(-4px, -50%); }
+a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 @media (prefers-reduced-motion: reduce) { .copy-note { transition: none; } }
