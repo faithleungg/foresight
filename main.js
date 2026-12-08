@@ -1211,13 +1211,14 @@ return { setup: setup, render: render, manifest: manifest };
   if (!rail || !links) return;
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'menu-panel');
-  btn.innerHTML = '<span></span><span></span><span></span>';
+  // drawn as one SVG on whole-pixel rows so all three lines render at the same weight (Agentation note)
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   rail.appendChild(btn);
 
   var back = document.createElement('div'); back.className = 'menu-backdrop';
   var panel = document.createElement('div');
   panel.className = 'menu-panel'; panel.id = 'menu-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu');
-  panel.innerHTML = '<button type="button" class="menu-close" aria-label="Close menu"><svg viewBox="0 0 22 20" width="22" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.75" y="1.75" width="18.5" height="16.5" rx="4"/><path d="M14 6.5v7"/></svg></button><nav class="menu-links" aria-label="Pages"></nav>';
+  panel.innerHTML = '<button type="button" class="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="4.5"/><path d="M15.5 8v8"/></svg></button><nav class="menu-links" aria-label="Pages"></nav>';
   var nav = panel.querySelector('.menu-links');
   Array.prototype.forEach.call(links.querySelectorAll('a'), function (a) {
     var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent;
