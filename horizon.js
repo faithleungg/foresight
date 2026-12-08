@@ -29,15 +29,20 @@
   // geometry lives in a rotated frame (W and H swapped) so the dome is drawn upright and turned 90 degrees on screen;
   // a rounder dome, like a real globe: the sphere's radius is 60% of the hero height; the meridians are the limb circle
   // squeezed sideways (by 0.8, 0.6, 0.4, 0.2, 0), so they share its roundness and can never cross it
+  // on phones (900px and narrower) the dome stands upright instead, at 0 degrees, its tip just under the title block
+  // (Agentation note); the virtual frame is then the screen itself
   function geom() {
-    var W = S.H, H = S.W;
+    var W = S.up ? S.W : S.H, H = S.up ? S.H : S.W;
     S.vw = W; S.vh = H;
-    S.ax = W / 2; S.ay = S.nx || H * .55; S.R = W * .6; S.cy = S.ay + S.R;
+    S.ax = W / 2;
+    if (S.up) { S.ay = S.ny; S.R = Math.max(W * .75, H - S.ay); }   // wide enough that the rim runs off the bottom edge
+    else { S.ay = S.nx || H * .55; S.R = W * .6; }
+    S.cy = S.ay + S.R;
     S.thMax = Math.acos(Math.max(-1, Math.min(1, (S.cy - H) / S.R))); // where the limb leaves the right edge of the screen
   }
   function mp(f, th) { return [S.ax + f * S.R * Math.sin(th), S.cy - S.R * Math.cos(th)]; }   // virtual frame
-  function toScreen(v) { return [v[1], S.H - v[0]]; }
-  function toVirtual(x, y) { return [S.H - y, x]; }
+  function toScreen(v) { return S.up ? v : [v[1], S.H - v[0]]; }
+  function toVirtual(x, y) { return S.up ? [x, y] : [S.H - y, x]; }
   function nearest(x, y) {
     var v = toVirtual(x, y), best = null, bd = HIT * HIT;
     for (var k = 0; k < F.length; k++) for (var s = 2; s <= 120; s++) {
@@ -51,7 +56,7 @@
     var c = ctx, W = S.vw, H = S.vh;
     if (!W || !H) return;
     c.fillStyle = GROUND; c.fillRect(0, 0, S.W, S.H);
-    c.save(); c.translate(0, S.H); c.rotate(-Math.PI / 2);
+    c.save(); if (!S.up) { c.translate(0, S.H); c.rotate(-Math.PI / 2); }
     var ax = S.ax, ay = S.ay, R = S.R, cy = S.cy, thMax = S.thMax;
     c.save(); c.strokeStyle = '#000'; c.lineWidth = 1; // dome rim solid black for contrast (Agentation note)
     c.beginPath(); c.arc(ax, cy, R, Math.PI, Math.PI * 2); c.stroke(); c.restore();
@@ -123,6 +128,9 @@
     // the dome's tip sits one third of the width in from the right edge (Agentation note); on phones it keeps the
     // earlier rule: 80px right of the title block, between 30% and 55% of the width
     var tg = cv.parentNode.querySelector('.hero-tagline');
+    S.up = w <= 900;
+    var cb = cv.getBoundingClientRect();
+    S.ny = tg ? tg.getBoundingClientRect().bottom - cb.top + 48 : h * .55;   // phones: 48px under the title block
     S.nx = w > 900 ? w * 2 / 3 : (tg ? Math.max(w * .3, Math.min(w * .55, tg.getBoundingClientRect().right - cv.getBoundingClientRect().left + 80)) : 0);
     geom();
     frame(reduce ? 4200 : now);

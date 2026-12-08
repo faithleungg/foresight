@@ -1177,3 +1177,25 @@ a[href^="mailto:"], a[href^="tel:"] { position: relative; }
 a[href^="tel:"] .copy-note { left: calc(100% + 16px); top: 50%; transform: translate(-4px, -50%); }
 a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 @media (prefers-reduced-motion: reduce) { .copy-note { transition: none; } }
+/* Models diagram: the three model cards share the tallest one's height, so the lines below meet every card (Agentation note, all sizes) */
+.emi-inner .row3 > .col { display: flex; flex-direction: column; }
+.emi-inner .row3 > .col > .tilecard { flex: 1 1 auto; }
+/* Models diagram joints (Agentation note): the curves were SVG strokes while the straight wires are 1px boxes, and the
+   browser snaps the two to the pixel grid differently, so the joints showed seams. The curves are now drawn as 1px
+   rounded borders, the same way as the wires, so each joint reads as one continuous line. c = half the joint box. */
+.emi-inner { --c: 14.84px; }
+.emi-inner .bus .ln, .emi-inner .bus .sig { height: 1px; }
+.emi-inner .bus .corner { position: relative; color: var(--wire); }
+.emi-inner .bus .corner--m { color: color-mix(in srgb, var(--signal) 50%, #000); } /* the half-mint wire as a solid colour on the black band, so overlapping branches don't double up */
+.emi-inner .bus .corner svg { display: none; }
+.emi-inner .bus .corner::before, .emi-inner .bus .corner::after { content: ""; position: absolute; box-sizing: border-box; border: 0 solid currentColor; }
+.emi-inner .bus .corner--tl::before { left: calc(var(--c) - .5px); top: calc(var(--c) - .5px); right: 0; bottom: 0; border-top-width: 1px; border-left-width: 1px; border-top-left-radius: calc(var(--c) + .5px); }
+.emi-inner .bus .corner--tr::before { left: 0; top: calc(var(--c) - .5px); right: calc(var(--c) - .5px); bottom: 0; border-top-width: 1px; border-right-width: 1px; border-top-right-radius: calc(var(--c) + .5px); }
+.emi-inner .bus .corner--bl::before { left: calc(var(--c) - .5px); top: 0; right: 0; bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: calc(var(--c) + .5px); }
+.emi-inner .bus .corner--br::before { left: 0; top: 0; right: calc(var(--c) - .5px); bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: calc(var(--c) + .5px); }
+/* tees: the stem runs straight through (a centred 1px background) and splits into two rounded branches */
+.emi-inner .bus .corner--tee-down, .emi-inner .bus .corner--tee-up { background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; }
+.emi-inner .bus .corner--tee-down::before { left: 0; top: 0; right: calc(var(--c) - .5px); bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: calc(var(--c) + .5px); }
+.emi-inner .bus .corner--tee-down::after { left: calc(var(--c) - .5px); top: 0; right: 0; bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: calc(var(--c) + .5px); }
+.emi-inner .bus .corner--tee-up::before { left: 0; top: calc(var(--c) - .5px); right: calc(var(--c) - .5px); bottom: 0; border-top-width: 1px; border-right-width: 1px; border-top-right-radius: calc(var(--c) + .5px); }
+.emi-inner .bus .corner--tee-up::after { left: calc(var(--c) - .5px); top: calc(var(--c) - .5px); right: 0; bottom: 0; border-top-width: 1px; border-left-width: 1px; border-top-left-radius: calc(var(--c) + .5px); }
