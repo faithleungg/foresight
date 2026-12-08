@@ -1252,3 +1252,8 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .msi-evidence-inner > .msi-tabs-wrap .msi-panel { align-self: stretch; padding: 24px 16px 32px; border-bottom: 1px solid var(--rule); }
   .msi-methods { gap: 40px; } /* model training methods 40px apart */
 }
+/* Models diagram wires drawn as two continuous SVG paths (main.js, Agentation notes). The HTML pieces keep their space
+   in the layout but are hidden; without JavaScript they still show. */
+.emi-inner.has-wires .bus, .emi-inner.has-wires .stem-a, .emi-inner.has-wires .stem-b, .emi-inner.has-wires .vline { visibility: hidden; }
+.emi-wire { stroke: var(--wire); stroke-width: 1px; }
+.emi-wire--m { stroke: rgba(var(--signal-rgb), .5); }
