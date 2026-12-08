@@ -7,7 +7,7 @@ Static marketing site for Foresight, the healthcare neolab building medical supe
 | Page | File | What's on it |
 | --- | --- | --- |
 | Home | `index.html` | Full-screen looping hero video, intro statement, "Two ways" cards linking to the two product pages, models diagram, "You stay in control" |
-| Medical Superintelligence | `medical-superintelligence.html` | Photo hero, clinical evidence tabs, model training methods, models diagram, "Never finished" loop graphic |
+| Medical Superintelligence | `superintelligence.html` | Photo hero, clinical evidence tabs, model training methods, models diagram, "Never finished" loop graphic |
 | Care Management | `care-management.html` | Photo hero, the challenge, three programs, "We run the program" tiles, why partner, revenue call to action with estimate chart |
 | Company | `company.html` | Photo hero, founder letter, vision |
 
@@ -21,7 +21,7 @@ The site uses the Hybrid look: light paper bands alternating with black bands (F
 
 ```
 index.html                       Home
-medical-superintelligence.html   Medical Superintelligence
+superintelligence.html   Medical Superintelligence
 care-management.html             Care Management
 company.html                     Company
 styles.css                       All styling (shared rail, footer, and a block per page)

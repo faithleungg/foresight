@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/medical-superintelligence", "destination": "/superintelligence", "permanent": true },
+    { "source": "/medical-superintelligence.html", "destination": "/superintelligence", "permanent": true }
+  ]
+}
