@@ -1238,7 +1238,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 /* Phone hero (Agentation note): the dome fills the bottom third (horizon.js), the title block moves down to sit 48px above
    its tip, and the side margins shrink to 12px so the description runs wider */
 @media (max-width: 900px) {
-  .hero--horizon .hero-tagline { top: auto; bottom: calc(100% / 3 + 48px); width: calc(100% - 24px); transform: translateX(-50%); }
+  .hero--horizon .hero-tagline { top: auto; bottom: calc(100% / 3 + 72px); /* 72px above the dome's tip: up a little (Agentation note) */ width: calc(100% - 24px); transform: translateX(-50%); }
   .hero--horizon .hero-tagline .hero-sub { max-width: none; text-wrap: wrap; } /* plain wrapping: full lines, no short ragged ones */
 }
 /* Superintelligence, phones (Agentation notes): each tab's description opens right under that tab, not below all three.
