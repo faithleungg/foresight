@@ -1259,7 +1259,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 .emi-wire--m { stroke: rgba(var(--signal-rgb), .5); }
 /* Phones, sub-page and footer notes (Agentation) */
 @media (max-width: 900px) {
-  .msi-hero, .cm-hero, .co-hero { min-height: 50vh; min-height: 50svh; } /* hero photo half the screen, so it stays landscape and the next section peeks in */
+  .msi-hero, .cm-hero, .co-hero { min-height: 66.667vh; min-height: 66.667svh; } /* hero photo two thirds of the screen, so the next section peeks in (Agentation notes) */
   .cm-row, .cm-row--wide { gap: 40px; } /* Care Management: programs and "We run the program" items 40px apart */
   .cm-cta-chart { align-self: center; } /* estimate chart centred */
   .foot-row { flex-direction: column; } /* footer: brand, links and the rest in one column, every page */
