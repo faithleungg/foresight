@@ -1241,3 +1241,14 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .hero--horizon .hero-tagline { top: auto; bottom: calc(100% / 3 + 48px); width: calc(100% - 24px); transform: translateX(-50%); }
   .hero--horizon .hero-tagline .hero-sub { max-width: none; text-wrap: pretty; }
 }
+/* Superintelligence, phones (Agentation notes): each tab's description opens right under that tab, not below all three.
+   The tab list steps aside (display: contents) so the tabs and panels can interleave in one column. */
+@media (max-width: 900px) {
+  .msi-evidence-inner > .msi-tabs-wrap { display: flex; flex-direction: column; padding-bottom: 32px; }
+  .msi-evidence-inner > .msi-tabs-wrap .msi-tabs { display: contents; }
+  #tab-patients { order: 1; } #panel-patients { order: 2; }
+  #tab-physicians { order: 3; } #panel-physicians { order: 4; }
+  #tab-knowledge { order: 5; } #panel-knowledge { order: 6; }
+  .msi-evidence-inner > .msi-tabs-wrap .msi-panel { align-self: stretch; padding: 24px 16px 32px; border-bottom: 1px solid var(--rule); }
+  .msi-methods { gap: 40px; } /* model training methods 40px apart */
+}
