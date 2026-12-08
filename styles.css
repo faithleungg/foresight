@@ -1239,7 +1239,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
    its tip, and the side margins shrink to 12px so the description runs wider */
 @media (max-width: 900px) {
   .hero--horizon .hero-tagline { top: auto; bottom: calc(100% / 3 + 48px); width: calc(100% - 24px); transform: translateX(-50%); }
-  .hero--horizon .hero-tagline .hero-sub { max-width: none; text-wrap: pretty; }
+  .hero--horizon .hero-tagline .hero-sub { max-width: none; text-wrap: wrap; } /* plain wrapping: full lines, no short ragged ones */
 }
 /* Superintelligence, phones (Agentation notes): each tab's description opens right under that tab, not below all three.
    The tab list steps aside (display: contents) so the tabs and panels can interleave in one column. */
@@ -1273,3 +1273,5 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 }
 /* Phone menu: pages 16px apart; Book a demo keeps its 40px gap below them (Agentation note) */
 @media (max-width: 900px) { .menu-links { gap: 16px; } .menu-links .menu-demo { margin-top: 24px; } }
+/* Phone hero description: a little more side room than the title, 20px from the screen edges (Agentation note) */
+@media (max-width: 900px) { .hero--horizon .hero-tagline .hero-sub { padding: 0 8px; } }
