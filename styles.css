@@ -1265,3 +1265,11 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .foot-row { flex-direction: column; } /* footer: brand, links and the rest in one column, every page */
   .msi-improve-text { padding-bottom: 32px; } /* Superintelligence "Continuously improving": 32px below */
 }
+/* Phone hero title (Agentation note): always breaks after "neolab"; on very narrow phones the type scales down so
+   "Foresight is the neolab" still fits on one line */
+@media (max-width: 900px) {
+  .hero-tagline-text br { display: inline; }
+  .hero--horizon .hero-tagline { font-size: min(40px, calc((100vw - 24px) / 8.6)); }
+}
+/* Phone menu: pages 16px apart; Book a demo keeps its 40px gap below them (Agentation note) */
+@media (max-width: 900px) { .menu-links { gap: 16px; } .menu-links .menu-demo { margin-top: 24px; } }
