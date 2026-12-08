@@ -1199,3 +1199,39 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 .emi-inner .bus .corner--tee-down::after { left: calc(var(--c) - .5px); top: 0; right: 0; bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: calc(var(--c) + .5px); }
 .emi-inner .bus .corner--tee-up::before { left: 0; top: calc(var(--c) - .5px); right: calc(var(--c) - .5px); bottom: 0; border-top-width: 1px; border-right-width: 1px; border-top-right-radius: calc(var(--c) + .5px); }
 .emi-inner .bus .corner--tee-up::after { left: calc(var(--c) - .5px); top: calc(var(--c) - .5px); right: 0; bottom: 0; border-top-width: 1px; border-left-width: 1px; border-top-left-radius: calc(var(--c) + .5px); }
+
+/* ===== Mobile notes (Agentation, phone view) ===== */
+/* Phone menu (main.js): three-line button in place of Book a demo; a black panel slides in from the right */
+.menu-btn, .menu-backdrop, .menu-panel { display: none; }
+@media (max-width: 900px) {
+  .rail .demo { display: none; }
+  .menu-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 40px; height: 40px; padding: 0 9px; margin-right: -9px; color: #f4f4f2; pointer-events: auto; /* all:unset would inherit the bar's pointer-events:none */ transition: color .25s ease, opacity .2s ease; }
+  .rail.on-light .menu-btn { color: #212121; }
+  .menu-btn span { display: block; height: 1px; background: currentColor; }
+  .menu-btn:focus-visible, .menu-close:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+  .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .menu-panel { display: flex; flex-direction: column; position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(320px, 86vw);
+    padding: calc(12px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) 24px;
+    background: #000; color: #f4f4f2; transform: translateX(100%); visibility: hidden;
+    transition: transform .4s cubic-bezier(.2,.7,.1,1), visibility 0s linear .4s; }
+  .menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
+  .menu-open .menu-panel { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2,.7,.1,1), visibility 0s; }
+  .menu-open, .menu-open body { overflow: hidden; }
+  .menu-close { all: unset; box-sizing: border-box; cursor: pointer; position: relative; align-self: flex-end; width: 40px; height: 40px; margin-right: -9px; flex: none; }
+  .menu-close span { position: absolute; left: 9px; right: 9px; top: 50%; height: 1px; background: currentColor; }
+  .menu-close span:first-child { transform: rotate(45deg); }
+  .menu-close span:last-child { transform: rotate(-45deg); }
+  .menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 40px; }
+  .menu-links > a:not(.demo) { font-size: 24px; line-height: 1.2; letter-spacing: -0.24px; color: inherit; transition: opacity .2s ease; }
+  .menu-links > a:not(.demo):hover, .menu-links > a.is-current { opacity: .6; }
+  .menu-links .menu-demo { margin-top: 20px; color: inherit; font-size: 16px; }
+  .menu-links .menu-demo .bracket path { stroke: currentColor; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .menu-panel, .menu-backdrop { transition: none !important; } }
+/* Models diagram panel: less side padding on phones so more of the graphic shows */
+@media (max-width: 900px) { .emi-panel { padding: 32px 12px; } }
+/* Footer links in one column on phones */
+@media (max-width: 900px) { .foot-nav { flex-direction: column; gap: 32px; } }
+/* "You stay in control" stage a little shorter on phones (was about 400px), the stage and the steps centred together */
+@media (max-width: 900px) { .stage { flex: none; height: 320px; } .control-grid { justify-content: center; } }

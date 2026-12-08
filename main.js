@@ -1188,3 +1188,41 @@ return { setup: setup, render: render, manifest: manifest };
     copy(addr).then(function () { note(a, 'Copied'); }, function () { note(a, addr); });
   });
 })();
+
+/* Phone menu (Agentation note): at 900px and narrower the top bar's Book a demo gives way to a three-line menu button.
+   It opens a black panel from the right with the three pages and Book a demo in one column. Esc, the close button,
+   the dimmed backdrop or any link closes it. Built here so all four pages get the same menu. */
+(function () {
+  var rail = document.querySelector('.rail'), links = document.querySelector('.rail .index-links'), demo = document.querySelector('.rail .demo');
+  if (!rail || !links) return;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'menu-panel');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  rail.appendChild(btn);
+
+  var back = document.createElement('div'); back.className = 'menu-backdrop';
+  var panel = document.createElement('div');
+  panel.className = 'menu-panel'; panel.id = 'menu-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu');
+  panel.innerHTML = '<button type="button" class="menu-close" aria-label="Close menu"><span></span><span></span></button><nav class="menu-links" aria-label="Pages"></nav>';
+  var nav = panel.querySelector('.menu-links');
+  Array.prototype.forEach.call(links.querySelectorAll('a'), function (a) {
+    var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent;
+    if (a.classList.contains('is-current')) { c.className = 'is-current'; c.setAttribute('aria-current', 'page'); }
+    nav.appendChild(c);
+  });
+  if (demo) { var d = demo.cloneNode(true); d.className = 'demo menu-demo'; d.removeAttribute('id'); nav.appendChild(d); }
+  document.body.appendChild(back); document.body.appendChild(panel);
+
+  function set(open) {
+    document.documentElement.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) panel.querySelector('.menu-close').focus(); else if (panel.contains(document.activeElement)) btn.focus();
+  }
+  btn.addEventListener('click', function () { set(true); });
+  panel.querySelector('.menu-close').addEventListener('click', function () { set(false); });
+  back.addEventListener('click', function () { set(false); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('menu-open')) set(false); });
+  var wide = window.matchMedia('(min-width: 901px)');
+  (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function (m) { if (m.matches) set(false); });
+})();
