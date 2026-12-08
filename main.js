@@ -1153,9 +1153,9 @@ return { setup: setup, render: render, manifest: manifest };
 
 
 /* Email and phone links. Many visitors have no default mail app (webmail only), so a bare mailto: can do nothing:
-   clicking copies the address and shows a short "Email copied" note under the link, and the mailto still goes
+   clicking copies the address and shows a short "Copied" note under the link, and the mailto still goes
    through for anyone with a mail app. Phone links open the dialer on phones (coarse pointer); on computers,
-   which usually can't place calls, the click copies the number and shows "Number copied" instead. */
+   which usually can't place calls, the click copies the number and shows "Copied" instead. */
 (function () {
   function note(a, text) {
     var n = a.querySelector('.copy-note');
@@ -1181,10 +1181,10 @@ return { setup: setup, render: render, manifest: manifest };
       if (phone) return; // let the phone open its dialer
       e.preventDefault();
       var num = (a.textContent.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/) || [href.slice(4)])[0];
-      copy(num).then(function () { note(a, '[ Number copied ]'); }, function () { note(a, num); });
+      copy(num).then(function () { note(a, 'Copied'); }, function () { note(a, num); });
       return;
     }
     var addr = decodeURIComponent(href.slice(7).split('?')[0]);
-    copy(addr).then(function () { note(a, '[ Email copied ]'); }, function () { note(a, addr); });
+    copy(addr).then(function () { note(a, 'Copied'); }, function () { note(a, addr); });
   });
 })();
