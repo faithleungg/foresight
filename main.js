@@ -1203,7 +1203,7 @@ return { setup: setup, render: render, manifest: manifest };
   var back = document.createElement('div'); back.className = 'menu-backdrop';
   var panel = document.createElement('div');
   panel.className = 'menu-panel'; panel.id = 'menu-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu');
-  panel.innerHTML = '<button type="button" class="menu-close" aria-label="Close menu"><span></span><span></span></button><nav class="menu-links" aria-label="Pages"></nav>';
+  panel.innerHTML = '<button type="button" class="menu-close" aria-label="Close menu"><svg viewBox="0 0 22 20" width="22" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.75" y="1.75" width="18.5" height="16.5" rx="4"/><path d="M14 6.5v7"/></svg></button><nav class="menu-links" aria-label="Pages"></nav>';
   var nav = panel.querySelector('.menu-links');
   Array.prototype.forEach.call(links.querySelectorAll('a'), function (a) {
     var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent;

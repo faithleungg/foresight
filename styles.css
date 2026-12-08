@@ -1194,7 +1194,8 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 .emi-inner .bus .corner--bl::before { left: calc(var(--c) - .5px); top: 0; right: 0; bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: calc(var(--c) + .5px); }
 .emi-inner .bus .corner--br::before { left: 0; top: 0; right: calc(var(--c) - .5px); bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: calc(var(--c) + .5px); }
 /* tees: the stem runs straight through (a centred 1px background) and splits into two rounded branches */
-.emi-inner .bus .corner--tee-down, .emi-inner .bus .corner--tee-up { background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; }
+.emi-inner .bus .corner--tee-down svg, .emi-inner .bus .corner--tee-up svg { display: block; position: absolute; top: 0; left: calc(var(--c) - .5px); width: 1px; height: 100%; background: currentColor; } /* a real 1px box (not a painted background) so it snaps to the same pixel as the stems and borders */
+.emi-inner .bus .corner--tee-down svg *, .emi-inner .bus .corner--tee-up svg * { display: none; }
 .emi-inner .bus .corner--tee-down::before { left: 0; top: 0; right: calc(var(--c) - .5px); bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: calc(var(--c) + .5px); }
 .emi-inner .bus .corner--tee-down::after { left: calc(var(--c) - .5px); top: 0; right: 0; bottom: calc(var(--c) - .5px); border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: calc(var(--c) + .5px); }
 .emi-inner .bus .corner--tee-up::before { left: 0; top: calc(var(--c) - .5px); right: calc(var(--c) - .5px); bottom: 0; border-top-width: 1px; border-right-width: 1px; border-top-right-radius: calc(var(--c) + .5px); }
@@ -1208,7 +1209,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .menu-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 6px;
     width: 40px; height: 40px; padding: 0 9px; margin-right: -9px; color: #f4f4f2; pointer-events: auto; /* all:unset would inherit the bar's pointer-events:none */ transition: color .25s ease, opacity .2s ease; }
   .rail.on-light .menu-btn { color: #212121; }
-  .menu-btn span { display: block; height: 1px; background: currentColor; }
+  .menu-btn span { display: block; height: 1.5px; border-radius: 1px; background: currentColor; } /* slightly thicker, rounded ends (Agentation note) */
   .menu-btn:focus-visible, .menu-close:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
   .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   .menu-panel { display: flex; flex-direction: column; position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(320px, 86vw);
@@ -1219,11 +1220,10 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .menu-open .menu-panel { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.2,.7,.1,1), visibility 0s; }
   .menu-open, .menu-open body { overflow: hidden; }
   .menu-close { all: unset; box-sizing: border-box; cursor: pointer; position: relative; align-self: flex-end; width: 40px; height: 40px; margin-right: -9px; flex: none; }
-  .menu-close span { position: absolute; left: 9px; right: 9px; top: 50%; height: 1px; background: currentColor; }
-  .menu-close span:first-child { transform: rotate(45deg); }
-  .menu-close span:last-child { transform: rotate(-45deg); }
+  .menu-close { display: grid; place-items: center; } /* panel icon in place of the X (Agentation note) */
+  .menu-close svg { display: block; }
   .menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 40px; }
-  .menu-links > a:not(.demo) { font-size: 24px; line-height: 1.2; letter-spacing: -0.24px; color: inherit; transition: opacity .2s ease; }
+  .menu-links > a:not(.demo) { font-size: 18px; line-height: 1.3; letter-spacing: 0; /* 18px (Agentation note) */ color: inherit; transition: opacity .2s ease; }
   .menu-links > a:not(.demo):hover, .menu-links > a.is-current { opacity: .6; }
   .menu-links .menu-demo { margin-top: 20px; color: inherit; font-size: 16px; }
   .menu-links .menu-demo .bracket path { stroke: currentColor; }
@@ -1234,4 +1234,10 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 /* Footer links in one column on phones */
 @media (max-width: 900px) { .foot-nav { flex-direction: column; gap: 32px; } }
 /* "You stay in control" stage a little shorter on phones (was about 400px), the stage and the steps centred together */
-@media (max-width: 900px) { .stage { flex: none; height: 320px; } .control-grid { justify-content: center; } }
+@media (max-width: 900px) { .stage { flex: none; height: 360px; } /* 360px: back up a little from 320 (Agentation note) */ .control-grid { justify-content: center; } }
+/* Phone hero (Agentation note): the dome fills the bottom third (horizon.js), the title block moves down to sit 48px above
+   its tip, and the side margins shrink to 12px so the description runs wider */
+@media (max-width: 900px) {
+  .hero--horizon .hero-tagline { top: auto; bottom: calc(100% / 3 + 48px); width: calc(100% - 24px); transform: translateX(-50%); }
+  .hero--horizon .hero-tagline .hero-sub { max-width: none; text-wrap: pretty; }
+}

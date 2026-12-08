@@ -29,7 +29,7 @@
   // geometry lives in a rotated frame (W and H swapped) so the dome is drawn upright and turned 90 degrees on screen;
   // a rounder dome, like a real globe: the sphere's radius is 60% of the hero height; the meridians are the limb circle
   // squeezed sideways (by 0.8, 0.6, 0.4, 0.2, 0), so they share its roundness and can never cross it
-  // on phones (900px and narrower) the dome stands upright instead, at 0 degrees, its tip just under the title block
+  // on phones (900px and narrower) the dome stands upright instead, at 0 degrees, filling the bottom third under the title block
   // (Agentation note); the virtual frame is then the screen itself
   function geom() {
     var W = S.up ? S.W : S.H, H = S.up ? S.H : S.W;
@@ -129,8 +129,7 @@
     // earlier rule: 80px right of the title block, between 30% and 55% of the width
     var tg = cv.parentNode.querySelector('.hero-tagline');
     S.up = w <= 900;
-    var cb = cv.getBoundingClientRect();
-    S.ny = tg ? tg.getBoundingClientRect().bottom - cb.top + 48 : h * .55;   // phones: 48px under the title block
+    S.ny = h * 2 / 3;   // phones: the dome fills the bottom third; the title block sits 48px above its tip (styles.css)
     S.nx = w > 900 ? w * 2 / 3 : (tg ? Math.max(w * .3, Math.min(w * .55, tg.getBoundingClientRect().right - cv.getBoundingClientRect().left + 80)) : 0);
     geom();
     frame(reduce ? 4200 : now);
