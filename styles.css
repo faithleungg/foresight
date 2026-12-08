@@ -1275,3 +1275,5 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 @media (max-width: 900px) { .menu-links { gap: 16px; } .menu-links .menu-demo { margin-top: 24px; } }
 /* Phone hero description: a little more side room than the title, 20px from the screen edges (Agentation note) */
 @media (max-width: 900px) { .hero--horizon .hero-tagline .hero-sub { padding: 0 8px; } }
+/* Superintelligence tabs on phones: the progress line runs along each tab's top border, not the bottom (Agentation note) */
+@media (max-width: 900px) { .msi-evidence-inner > .msi-tabs-wrap .msi-tab::after { top: -1px; bottom: auto; } }
