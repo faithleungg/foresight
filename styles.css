@@ -1277,3 +1277,5 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 @media (max-width: 900px) { .hero--horizon .hero-tagline .hero-sub { padding: 0 8px; } }
 /* Superintelligence tabs on phones: the progress line runs along each tab's top border, not the bottom (Agentation note) */
 @media (max-width: 900px) { .msi-evidence-inner > .msi-tabs-wrap .msi-tab::after { top: -1px; bottom: auto; } }
+/* Superintelligence models section on phones: more room between the caption and the diagram (24px → 48px) (Agentation note) */
+@media (max-width: 900px) { .msi-models { gap: 48px; } }
