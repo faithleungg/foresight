@@ -1074,10 +1074,10 @@ return { setup: setup, render: render, manifest: manifest };
       var x0 = orch.cx;
       // the visible wires (Agentation notes): each network is ONE path, so joints are continuous at any pixel density
       // (the HTML pieces they replace snapped to the pixel grid separately). Centred on half pixels for a crisp 1px line.
-      function px(v) { return Math.round(v - .5) + .5; }
+      function px(v) { return Math.floor(v) + .5; }
       var wx0 = px(x0), wOut = px(busOut), wBack = px(busBack), dOut = '', dBack = '';
       for (var w = 0; w < cells.length; w++) {
-        var wx = px(R(cells[w]).cx), wc = R(cards[w]);
+        var cx = R(cells[w]).cx, wx = Math.abs(cx - x0) < 2 ? wx0 : px(cx), wc = R(cards[w]); // the middle line shares the trunk's exact x, so the intersection has no 1px jog
         dOut += rounded([[wx0, orch.b], [wx0, wOut], [wx, wOut], [wx, wc.t]], 14.84) + ' ';
         dBack += rounded([[wx, wc.b], [wx, wBack], [wx0, wBack], [wx0, loop.t]], 14.84) + ' ';
       }
