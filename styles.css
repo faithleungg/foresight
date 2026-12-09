@@ -1137,7 +1137,7 @@ body { background: #fff; }
 /* Horizon: Foresight and Hospital pill labels down to 18px (was 20px) (Agentation note) */
 @media (min-width: 901px) { .lp-pill__text strong { font-size: 18px; } }
 /* Horizon: hero description narrowed to three balanced lines so it sits closer under the title (Agentation note) */
-@media (min-width: 1000px) { .hero-tagline .hero-sub { max-width: 30em; } }
+@media (min-width: 1000px) { .hero-tagline .hero-sub { max-width: 34em; } }
 /* Horizon: way-card descriptions on two balanced lines (column 315px -> 360px) (Agentation note) */
 .way-foot { width: 360px; }
 .way-foot p { text-wrap: balance; }
@@ -1269,7 +1269,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
    "Foresight is the neolab" still fits on one line */
 @media (max-width: 900px) {
   .hero-tagline-text br { display: inline; }
-  .hero--horizon .hero-tagline { font-size: min(40px, calc((100vw - 24px) / 9.8)); }
+  .hero--horizon .hero-tagline { font-size: min(40px, calc((100vw - 24px) / 10.4)); }
 }
 /* Phone menu: pages 16px apart; Book a demo keeps its 40px gap below them (Agentation note) */
 @media (max-width: 900px) { .menu-links { gap: 16px; } .menu-links .menu-demo { margin-top: 24px; } }
