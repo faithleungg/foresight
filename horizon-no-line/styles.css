@@ -1269,7 +1269,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
    "Foresight is the neolab" still fits on one line */
 @media (max-width: 900px) {
   .hero-tagline-text br { display: inline; }
-  .hero--horizon .hero-tagline { font-size: min(40px, calc((100vw - 24px) / 8.6)); }
+  .hero--horizon .hero-tagline { font-size: min(40px, calc((100vw - 24px) / 9.8)); }
 }
 /* Phone menu: pages 16px apart; Book a demo keeps its 40px gap below them (Agentation note) */
 @media (max-width: 900px) { .menu-links { gap: 16px; } .menu-links .menu-demo { margin-top: 24px; } }
