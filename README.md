@@ -1,13 +1,6 @@
-# Foresight Website: variant preview
+# Foresight Website: staging preview
 
-This branch is a **review build**: two versions of the site side by side, with a floating
-**Horizon / Horizon, no title line** switch (`switch.js`, not part of the site) that jumps to the same page
-and scroll position in the other version.
+This branch is the **review build** for the site. Changes go here first, before `main` (the live site).
 
-| Folder | Version | Built from branch |
-| --- | --- | --- |
-| `horizon/` | Horizon hero: sideways dome of labelled lines, plus a second dome line facing the title | `horizon` |
-| `horizon-no-line/` | The same, without the title-facing dome line | `horizon-no-line` |
-
-The root `index.html` opens `horizon/`. Each folder is a complete static copy of its branch (plain HTML/CSS/JS,
-no build step).
+- `horizon-no-line/` is a complete static copy of the site (plain HTML/CSS/JS, no build step). The root `index.html` opens it.
+- `switch.js` (not part of the site) adds a floating **View 1 / View 2** toggle on the EMR page only (`emr` and `emr-v2`).
