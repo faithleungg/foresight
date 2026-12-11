@@ -1254,3 +1254,24 @@ return { setup: setup, render: render, manifest: manifest };
     if ('ResizeObserver' in window) new ResizeObserver(centre).observe(sc);
   });
 })();
+
+/* Nav page switch (Agentation note): on a plain click of another page in the rail, the current square scales down and fades out
+   (styles.css .is-leaving, 140ms), then the page changes; the new page's square scales back in on load. Skipped for reduced motion,
+   modifier or middle clicks, and new-tab links. */
+(function () {
+  var links = document.querySelector('.rail .index-links');
+  if (!links) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  links.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a || a.classList.contains('is-current') || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== '_self') return;
+    if (still.matches || !links.querySelector('a.is-current')) return;
+    e.preventDefault();
+    links.classList.add('is-leaving');
+    var href = a.href;
+    setTimeout(function () { window.location.href = href; }, 140);
+  });
+  // coming back via the back button restores the page as it was left; show the square again
+  window.addEventListener('pageshow', function (e) { if (e.persisted) links.classList.remove('is-leaving'); });
+})();

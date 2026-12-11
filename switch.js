@@ -28,6 +28,20 @@
   bar.id = 'mode-switch';
   bar.setAttribute('role', 'group');
   bar.setAttribute('aria-label', 'Preview version (not part of the site)');
+  /* EMR page: switch between its two views (it only exists in the no-title-line folder) */
+  var EMR_VIEWS = [['emr', 'View 1 \u00b7 Row'], ['emr-v2', 'View 2 \u00b7 Stack']];
+  var em = /^(emr(?:-v2)?)(?:\.html)?$/.exec(rest);
+  if (em) {
+    EMR_VIEWS.forEach(function (e) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = e[1];
+      if (e[0] === em[1]) b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', function () { if (e[0] !== em[1]) location.href = base + cur + '/' + e[0] + location.search; });
+      bar.appendChild(b);
+    });
+    document.body.appendChild(bar);
+    return;
+  }
   VERSIONS.forEach(function (v) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = LABELS[v];

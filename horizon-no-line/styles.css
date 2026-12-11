@@ -93,6 +93,14 @@ svg { display: block; width: 100%; height: 100%; }
 }
 .index-links a:hover, .index-links a.is-current { color: var(--signal-ink); }
 .index-links a.is-current::before { opacity: 1; } /* square marks the current page only; hover is colour only (Agentation note) */
+/* Nav page switch (Agentation note): the current square scales down and fades out before the next page loads (main.js adds .is-leaving; sped up per a later note),
+   then on the new page the current square fades in and scales back up */
+@media (prefers-reduced-motion: no-preference) {
+  .index-links a.is-current::before { animation: nav-dot-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+  .index-links.is-leaving a.is-current::before { animation: nav-dot-out .14s ease-in forwards; }
+}
+@keyframes nav-dot-in { from { opacity: 0; transform: translateY(-50%) scale(0); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
+@keyframes nav-dot-out { from { opacity: 1; transform: translateY(-50%) scale(1); } to { opacity: 0; transform: translateY(-50%) scale(0); } }
 .demo {
   position: relative; display: inline-grid; place-items: center;
   width: 124.94px; height: 37px;
@@ -658,7 +666,7 @@ main { border-left: 0; }
 .tone-light .msi-tab img { filter: invert(1); }
 .tone-light .msi-panel p { color: rgba(0,0,0,.7); }
 .tone-light .cm-item p { color: rgba(0,0,0,.6); }
-.tone-light .cm-ico:has(img[src$="support-light.svg"]) { background: rgba(93,164,163,.3); }
+.tone-light .cm-ico:has(img[src$="support-light.svg"]) { background: rgba(93,164,163,.16); } /* matches "Three programs" icon tiles (Agentation note) */
 .cm-ico img[src$="staffing-light.svg"], .cm-ico img[src$="fast-light.svg"], .cm-ico img[src$="cost-light.svg"] { width: 40px; height: 40px; }
 .cm-ico:has(img[src$="staffing-light.svg"]), .cm-ico:has(img[src$="fast-light.svg"]), .cm-ico:has(img[src$="cost-light.svg"]) { background: none; }
 .cm-ico img[src$="support-light.svg"] { width: 19.3px; height: 19.3px; }
@@ -1279,3 +1287,110 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 @media (max-width: 900px) { .msi-evidence-inner > .msi-tabs-wrap .msi-tab::after { top: -1px; bottom: auto; } }
 /* Superintelligence models section on phones: more room between the caption and the diagram (24px → 48px) (Agentation note) */
 @media (max-width: 900px) { .msi-models { gap: 48px; } }
+
+/* =====================================================================================
+   EMR page (Figma 317:1416 view 1, 317:1939 view 2)
+   ===================================================================================== */
+.emr-intro { display: flex; border-top: 1px solid var(--rule); }
+.emr-intro .cm-challenge-text { flex: 0 0 954px; max-width: 66%; }
+.emr-stat { flex: 1 1 0; min-width: 0; background: #000; color: #fff; padding: 64px 80px; display: flex; flex-direction: column; justify-content: center; gap: 24px; } /* no right stroke (Agentation note) */
+.emr-stat-n { font-family: 'Cormorant Infant', var(--serif); font-weight: 500; font-size: 120px; line-height: 1; letter-spacing: -1.2px; }
+.emr-stat-l { max-width: 345px; font-family: var(--mono); font-size: 16px; line-height: 23.2px; letter-spacing: .64px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.emr-head { display: flex; flex-direction: column; gap: 16px; }
+.emr-head p { font-size: 18px; line-height: 27px; }
+
+.emr-panel { position: relative; overflow: hidden; border: 1px solid #2c2d2d; border-radius: 4px; background: #000; }
+.emr-panel > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; }
+.emr-panel--row { padding: 120px; }
+.emr-panel--stack { padding: 80px 180px; }
+.emr-card { position: relative; background: #141515; border: 1px solid #2c2d2d; border-radius: 4px; padding: 24px; color: #fff; }
+.emr-card h3 { font-family: var(--sans); font-weight: 400; font-size: 18.55px; letter-spacing: -0.28px; line-height: normal; }
+.emr-txt { display: flex; flex-direction: column; gap: 12px; font-size: 14.84px; line-height: 1.4; color: rgba(255,255,255,.8); }
+
+/* view 1: three cards in a row, joined by brackets with travelling dots (emr.js) */
+.emr-flow { position: relative; display: flex; gap: 64px; align-items: stretch; }
+.emr-step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 2; } /* 16px number-to-card gap (Agentation note) */
+.emr-n { font-family: var(--mono); font-size: 11.13px; line-height: 16.7px; letter-spacing: .45px; color: var(--mint); }
+.emr-step .emr-card { flex: 1 1 auto; display: flex; flex-direction: column; gap: 20px; }
+.emr-step .emr-card h3 { padding-bottom: 20px; border-bottom: 1px solid #2c2d2d; font-size: 18px; } /* 18px labels, view 1 (Agentation note) */
+.emr-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.emr-wire { fill: none; stroke: rgba(var(--signal-rgb), .6); stroke-width: 1; } /* teal lines at 60% (Agentation note) */
+.emr-bead { fill: var(--signal); filter: drop-shadow(0 0 3px rgba(var(--signal-rgb), .9)); }
+
+/* view 2: stacked cards; one line joins the teal dots, with a pulse running top to bottom (emr.js) */
+.emr-stack { position: relative; display: flex; flex-direction: column; gap: 40px; }
+.emr-card--row { display: flex; gap: 40px; align-items: flex-start; } /* 40px (Agentation note) */
+.emr-card--row h3 { flex: 0 0 150px; white-space: nowrap; }
+.emr-card--row .emr-txt { flex: 1 1 0; min-width: 0; }
+.emr-dot { position: absolute; left: -42px; top: 31px; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); z-index: 2; transition: box-shadow .35s ease, transform .35s ease; }
+.emr-dot.is-hit { transform: scale(1.25); } /* no glow (Agentation note) */
+.emr-line { position: absolute; left: -38.5px; width: 1px; background: linear-gradient(to bottom, rgba(var(--signal-rgb), .35) calc(100% - 48px), rgba(var(--signal-rgb), 0)); z-index: 1; clip-path: inset(0 -4px); } /* pulse stays within the line's ends; tail fades out (Agentation note) */
+/* pulse: a short bead of light (2px) travelling down the line; both ends fade into the line, no glow (Agentation note) */
+.emr-pulse { position: absolute; left: 50%; top: 0; width: 2px; height: 28px; margin-left: -1px; border-radius: 1px; opacity: 0; background: linear-gradient(to bottom, rgba(var(--signal-rgb), 0), rgba(var(--signal-rgb), .7) 45%, var(--signal) 62%, rgba(var(--signal-rgb), .7) 78%, rgba(var(--signal-rgb), 0)); }
+
+/* view 2 rules: full-bleed rule on top, 3x1 grid with dividers between columns (Agentation note) */
+.cm-block:has(> .emr-cols) { padding-top: 40px; padding-bottom: 0; gap: 40px; } /* 40px top + gap (Agentation note) */
+.cm-row.emr-cols { gap: 0; margin: 0 calc(-1 * var(--gutter)); border-top: 1px solid var(--rule); }
+.emr-cols > .cm-item { padding: 32px; } /* 32px top/bottom (Agentation note) */
+.emr-cols > .cm-item:first-child { padding-left: var(--gutter); }
+.emr-cols > .cm-item:last-child { padding-right: var(--gutter); }
+.emr-cols > .cm-item + .cm-item { border-left: 1px solid var(--rule); }
+
+/* view 1 rules: three boxed rows */
+.emr-rules { gap: 80px; }
+.emr-rows { display: flex; flex-direction: column; }
+.emr-row { display: flex; gap: 40px; align-items: flex-start; padding: 32px; border: 1px solid var(--rule); }
+.emr-row + .emr-row { border-top: 0; }
+.emr-row h3 { font-weight: 400; font-size: 22px; line-height: 33px; }
+.emr-row p { margin-top: 12px; font-size: 18px; line-height: 27px; color: rgba(0,0,0,.6); }
+.emr-cta { gap: 64px; }
+.emr-cta .cm-call { color: #212121; }
+.cm-call.emr-hero-call { width: 124.94px; font-size: 16px; } /* matches the site's other "Book a demo" buttons (Agentation note) */
+.emr-cta p { max-width: 540px; font-size: 18px; line-height: 1.5; opacity: .7; }
+.cm-ico img[src*="assets/emr/"] { width: auto; height: auto; }
+.tone-light .cm-ico:has(img[src*="assets/emr/"]) { background: rgba(93,164,163,.16); } /* same tile as Care Management "Three programs" icons (Agentation note) */
+
+@media (max-width: 1200px) {
+  .emr-panel--row { padding: 72px 40px; }
+  .emr-panel--stack { padding: 64px 40px 64px 88px; }
+  .emr-intro .cm-challenge-text { flex: 1 1 0; max-width: none; }
+}
+@media (max-width: 900px) {
+  .emr-intro { flex-direction: column; }
+  .emr-stat { padding: 48px 16px; border-right: 0; }
+  .emr-stat-n { font-size: 88px; }
+  .emr-panel--row { padding: 32px 16px; }
+  .emr-flow { flex-direction: column; gap: 32px; }
+  .emr-wires { display: none; }
+  .emr-panel--stack { padding: 32px 16px 32px 44px; }
+  .emr-card--row { flex-direction: column; gap: 16px; }
+  .emr-card--row h3 { flex: none; }
+  .emr-dot { left: -26px; }
+  .emr-line { left: -22.5px; }
+  .emr-row { gap: 20px; padding: 24px 16px; }
+  .cm-block:has(> .emr-cols) { gap: 40px; }
+  .emr-cols > .cm-item, .emr-cols > .cm-item:first-child, .emr-cols > .cm-item:last-child { padding: 32px var(--gutter); }
+  .emr-cols > .cm-item + .cm-item { border-left: 0; border-top: 1px solid var(--rule); }
+}
+
+/* EMR hero: the photo is light, so a dark fade sits behind the text (bottom-left) to keep it readable */
+.emr-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 35%, rgba(0,0,0,0) 70%),
+    linear-gradient(to right, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 60%),
+    rgba(0,0,0,.2); } /* + 20% black overlay over the whole photo (Agentation note) */
+/* EMR: the top bar's frosted wash fades out over a longer, gentler run, so its lower edge doesn't read as a band over the hero (Agentation note) */
+@media (min-width: 901px) {
+  body:has(.emr-hero) .rail::before { inset: 0 0 -64px 0;
+    -webkit-mask-image: linear-gradient(#000 20%, rgba(0,0,0,.45) 55%, transparent); mask-image: linear-gradient(#000 20%, rgba(0,0,0,.45) 55%, transparent); }
+}
+.emr-hero .cm-hero-text { z-index: 2; }
+/* EMR view 2 hero: line illustration drawn in code (emr-hero.js). Lines are 2.2 → 1.85 viewBox units (≈0.25px thinner at 1440 wide). */
+.emr-hero-art { opacity: 1; }
+.emr-hero-art path { fill: none; stroke-width: 1.85; }
+.emr-hero-art .eha-in path { stroke: rgba(255,255,255,.4); stroke-dasharray: 7 7; animation: eha-flow 1.6s linear infinite; }
+.emr-hero-art .eha-out path { stroke: rgba(255,255,255,.42); }
+.emr-hero-art .eha-node { fill: #f4f4f2; }
+.emr-hero-art .eha-pulse { stroke: var(--mint); stroke-width: 3.6; }
+@keyframes eha-flow { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .emr-hero-art .eha-in path { animation: none; } }
