@@ -156,6 +156,7 @@ main {
 .way-msi { background: #000; }
 .way-msi::before { background: url("assets/msi/hero.jpg") center / cover no-repeat; inset: -1.4% auto auto -25.08%; width: 126.75%; height: 102.34%; }
 .way-msi::after { background: linear-gradient(to left, rgba(0,0,0,0) 49.96%, rgba(0,0,0,.5)); }
+.way-emr { background: #000; }
 .way-cm { background: #000; }
 .way-cm::before { background: url("assets/card-cm.jpg") center / cover no-repeat; inset: 0 auto auto -11.81%; width: 123.59%; height: 100.87%; }
 .way-cm::after { background: linear-gradient(to right, rgba(0,0,0,.5) 29.29%, rgba(0,0,0,0) 58.76%); }
@@ -1149,6 +1150,7 @@ body { background: #fff; }
 /* Horizon: way-card descriptions on two balanced lines (column 315px -> 360px) (Agentation note) */
 .way-foot { width: 360px; }
 .way-foot p { text-wrap: balance; }
+.way-emr .way-foot { width: auto; } /* EMR card: description runs the full width of the card (Agentation note) */
 /* Horizon: top nav links spaced 28px apart (was 24px) (Agentation note) */
 .index-links { gap: 28px; }
 /* Horizon: hero description's opening sentence in medium weight, same colour and size (Agentation note) */
@@ -1292,10 +1294,11 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
    EMR page (Figma 317:1416 view 1, 317:1939 view 2)
    ===================================================================================== */
 .emr-intro { display: flex; border-top: 1px solid var(--rule); }
-.emr-intro .cm-challenge-text { flex: 0 0 954px; max-width: 66%; }
-.emr-stat { flex: 1 1 0; min-width: 0; background: #000; color: #fff; padding: 64px 80px; display: flex; flex-direction: column; justify-content: center; gap: 24px; } /* no right stroke (Agentation note) */
+.emr-intro .cm-challenge-text { flex: 0 1 954px; max-width: 66%; min-width: 0; } /* gives way so the stat label keeps its two lines (Agentation note) */
+.emr-stat { flex: 1 0 auto; background: #000; color: #fff; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; gap: 24px; } /* no right stroke (Agentation note) */
 .emr-stat-n { font-family: 'Cormorant Infant', var(--serif); font-weight: 500; font-size: 120px; line-height: 1; letter-spacing: -1.2px; }
-.emr-stat-l { max-width: 345px; font-family: var(--mono); font-size: 16px; line-height: 23.2px; letter-spacing: .64px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.emr-stat-cur { font-size: calc(1em * 116 / 120); } /* $ at 116px against the 120px figure; scales with it on mobile (Agentation note) */
+.emr-stat-l { white-space: nowrap; font-family: var(--mono); font-size: 16px; line-height: 23.2px; letter-spacing: .64px; text-transform: uppercase; color: rgba(255,255,255,.6); } /* two lines: break after "healthcare" (Agentation note) */
 .emr-head { display: flex; flex-direction: column; gap: 16px; }
 .emr-head p { font-size: 18px; line-height: 27px; }
 
@@ -1354,11 +1357,13 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .emr-panel--row { padding: 72px 40px; }
   .emr-panel--stack { padding: 64px 40px 64px 88px; }
   .emr-intro .cm-challenge-text { flex: 1 1 0; max-width: none; }
+  .emr-stat { flex: 1 1 0; } /* even halves; the label still sets its minimum width */
 }
 @media (max-width: 900px) {
   .emr-intro { flex-direction: column; }
   .emr-stat { padding: 48px 16px; border-right: 0; }
   .emr-stat-n { font-size: 88px; }
+  .emr-stat-l { white-space: normal; }
   .emr-panel--row { padding: 32px 16px; }
   .emr-flow { flex-direction: column; gap: 32px; }
   .emr-wires { display: none; }
@@ -1394,3 +1399,46 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 .emr-hero-art .eha-pulse { stroke: var(--mint); stroke-width: 3.6; }
 @keyframes eha-flow { to { stroke-dashoffset: -14; } }
 @media (prefers-reduced-motion: reduce) { .emr-hero-art .eha-in path { animation: none; } }
+
+/* Home: EMR card photo, filling the card; soft dark fade at the bottom only, behind the copy */
+.way-emr::before { background: url("assets/card-emr.webp") 61% center / cover no-repeat; inset: 0; } /* fills the card; nudged left (~80px at 1440) (Agentation notes) */
+.way-emr::after { background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 24%, rgba(0,0,0,0) 48%); } /* soft black from the bottom so the title, description and link read over the photo (Agentation note) */
+
+/* EMR view 2 hero: team photo (same as the home EMR card), group placed right of centre, just below the middle */
+.emr-hero-team { object-position: 50% 62%; opacity: .85; transform: translateX(3.5%) scale(1.08); } /* zoomed out to fill the width, then moved right ~50px at 1440; the 1.08 scale is just enough to keep the left edge covered (Agentation notes) */
+@media (max-width: 900px) { .emr-hero-team { object-position: 64% 50%; transform: none; } }
+
+/* Phone top bar: a near-solid frosted bar so content never shows through the wordmark, with a short fade below it.
+   Its fill runs 160px above the bar, so it still covers the status-bar / Dynamic Island area when iOS Safari
+   (address bar at the bottom) draws the page up there or shifts the bar while the toolbar collapses. */
+@media (max-width: 900px) {
+  .rail { background: none; }
+  .rail::before { content: ""; position: absolute; left: 0; right: 0; top: -160px; bottom: 0; z-index: -1; pointer-events: none;
+    background: rgba(var(--rail-wash), .97);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: background-color .25s ease; }
+  .rail::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; z-index: -1; pointer-events: none;
+    background: linear-gradient(rgba(var(--rail-wash), .97), rgba(var(--rail-wash), 0)); transition: background .25s ease; }
+}
+
+/* Phone home hero: the headline block sits in the flow, centred between the bottom of the top bar and the dome's tip
+   (horizon.js puts the tip at 2/3 of the hero's height), so the space above the title matches the space between
+   Book a demo and the dome (Agentation note). On short screens (tall browser toolbars, in-app browsers, larger system text)
+   it keeps 32px under the bar and the hero grows, instead of the title sliding up under the bar. */
+@media (max-width: 900px) {
+  .hero.hero--horizon { display: flex; flex-direction: column; justify-content: center;
+    height: auto; max-height: none; min-height: 100vh; min-height: 100svh;
+    padding-top: calc(64px + env(safe-area-inset-top, 0px)); padding-bottom: 33.333vh; padding-bottom: 33.333svh; }
+  .hero--horizon .hero-tagline { position: relative; top: auto; bottom: auto; left: auto; transform: none;
+    width: auto; margin: 32px 16px; }
+}
+
+/* Phone top bar on iOS Safari 26: Safari paints the status-bar / Dynamic Island strip with the background-colour of the
+   first fixed element it hit-tests at the top edge. Pseudo-elements and elements with pointer-events:none are skipped
+   (the bar had pointer-events:none so taps passed through its gaps), so the bar's own element carries a solid fill and
+   takes taps. No colour transition: Safari can miss a colour that is still animating when it samples. */
+@media (max-width: 900px) {
+  .rail { background: rgb(var(--rail-wash)); pointer-events: auto; transition: none; }
+  .rail::before { display: none; }
+  .rail::after { background: linear-gradient(rgb(var(--rail-wash)), rgba(var(--rail-wash), 0)); }
+}

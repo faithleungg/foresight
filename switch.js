@@ -3,7 +3,7 @@
   var m = location.pathname.match(/^(.*\/)(emr(?:-v2)?)(?:\.html)?$/);
   if (!m) return;
   var base = m[1], cur = m[2];
-  var VIEWS = [['emr', 'View 1 \u00b7 Row'], ['emr-v2', 'View 2 \u00b7 Stack']];
+  var VIEWS = [['emr', 'View 1 \u00b7 Lines'], ['emr-v2', 'View 2 \u00b7 Photo']];
   var css = document.createElement('style');
   css.textContent =
     '#mode-switch{position:fixed;z-index:2147483000;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;padding:3px;' +
