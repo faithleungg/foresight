@@ -12,6 +12,70 @@
     new IntersectionObserver(function (es) { cb(es[0].isIntersecting); }).observe(el);
   }
 
+  /* ---------- stat: animates in once it is well into view; replays on reload and on Back/Forward (Agentation notes)
+     View 1 (plain panel): $1T types in one character at a time, then the label fades in.
+     View 2 (.emr-stat--arc): the arc turns into place, then the figure and label rise together with a slight bounce, no typing. ---------- */
+  var stat = document.querySelector('.emr-stat-n');
+  if (stat && !still) {
+    var panel = stat.parentElement, timers = [], io = null, chars = [];
+    var rise = panel.classList.contains('emr-stat--arc');
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    if (!rise) {
+      stat.setAttribute('aria-label', stat.textContent);
+      (function split(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.data.split('').forEach(function (c) {
+              var s = document.createElement('span'); s.className = 'tw-ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c;
+              frag.appendChild(s); chars.push(s);
+            });
+            node.replaceChild(frag, n);
+          } else split(n);
+        });
+      })(stat);
+      stat.classList.add('tw');
+    }
+    /* back to the start: nothing shown yet */
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      if (rise) { panel.classList.remove('rise-in'); panel.classList.add('rise-wait'); return; }
+      chars.forEach(function (c) { c.classList.remove('on', 'cur', 'pre', 'out'); });
+      panel.classList.add('tw-wait');
+    }
+    function play() {
+      if (rise) { panel.classList.remove('rise-wait'); panel.classList.add('rise-in'); return; }
+      var i = 0;
+      chars[0].classList.add('cur', 'pre'); // starts empty: the caret alone blinks once, then the $ types (Agentation notes)
+      later(function () { chars[0].classList.remove('pre'); next(); }, 1050); // fades in, then one soft blink
+      function next() {
+        if (i) chars[i - 1].classList.remove('cur');
+        if (i === chars.length) {
+          var last = chars[i - 1]; last.classList.add('cur'); // done: no more blinking; the caret holds a beat, then eases away (Agentation note)
+          panel.classList.remove('tw-wait');
+          later(function () { last.classList.add('out'); }, 260);
+          later(function () { last.classList.remove('cur', 'out'); }, 710);
+          return;
+        }
+        chars[i].classList.add('on', 'cur'); i++;
+        later(next, 260); // a touch slower per character (was 170ms) (Agentation note)
+      }
+    }
+    /* plays only once the stat panel is well into view, not at its first pixel (Agentation note) */
+    function arm() {
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) { play(); return; }
+      io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect(); io = null; play();
+      }, { threshold: 0.6 });
+      io.observe(panel);
+    }
+    reset(); arm();
+    /* coming back to the page (back/forward from another page restores it from cache): play it again (Agentation note) */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { reset(); arm(); } });
+  }
+
   /* ---------- view 1 ---------- */
   var flow = document.getElementById('emr-flow');
   if (flow) {
