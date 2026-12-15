@@ -1495,3 +1495,17 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   .ways--half .way:hover::before, .ways--half .way:focus-visible::before { filter: none; } /* the hovered card keeps its full brightness; only the others dim */
 }
 @media (prefers-reduced-motion: reduce) { .ways--half .way, .way-shade { transition: none; } }
+
+/* Home view 2 (index-v2.html): the three products as separate photo cards with 4px corners, title at the top,
+   description and an outlined button at the bottom (Figma 327:1610) */
+.ways--boxed .ways-row { gap: 20px; padding: 0 var(--gutter) var(--gutter); height: auto; }
+.ways--boxed .way { border-radius: 4px; padding: 34px; justify-content: space-between; gap: 48px; min-height: 440px; isolation: isolate; }
+.ways--boxed .way-title { line-height: 1.08; }
+.ways--boxed .way-foot { gap: 16px; width: 360px; align-items: flex-start; }
+.ways--boxed .way-emr .way-foot { width: 100%; }
+.ways--boxed .way-btn { display: inline-flex; align-items: center; padding: 6px 12px; border: .5px solid #fff; font-size: 14px; line-height: 24px; white-space: nowrap; transition: background-color .25s ease, color .25s ease; }
+.ways--boxed .way:hover .way-btn, .ways--boxed .way:focus-visible .way-btn { background: #fff; color: #000; }
+/* the photos' side fades were drawn for full-bleed columns; inside cards a soft fade from the bottom keeps the copy legible */
+.ways--boxed .way-msi::after, .ways--boxed .way-cm::after { background: linear-gradient(to top, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 45%), linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%); }
+@media (max-width: 1180px) { .ways--boxed .ways-row { gap: 12px; } .ways--boxed .way { min-height: 400px; } }
+@media (max-width: 900px) { .ways--boxed .way { padding: 24px; } .ways--boxed .way-foot { width: 100%; } .ways--boxed .way-btn { white-space: normal; } }

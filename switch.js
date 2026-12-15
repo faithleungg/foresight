@@ -2,7 +2,7 @@
 (function () {
   /* page groups with alternate views: [file name (no .html), link, label] */
   var GROUPS = [
-    [['index', '', 'Current'], ['index-v1', 'index-v1', 'View 1 \u00b7 Half height']],
+    [['index', '', 'Current'], ['index-v1', 'index-v1', 'View 1 \u00b7 Half height'], ['index-v2', 'index-v2', 'View 2 \u00b7 Cards']],
     [['emr', 'emr', 'View 1 \u00b7 Lines'], ['emr-v2', 'emr-v2', 'View 2 \u00b7 Photo']]
   ];
   var m = location.pathname.match(/^(.*\/)([^\/]*?)(?:\.html)?$/);
