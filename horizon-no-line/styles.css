@@ -1483,6 +1483,14 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 
 
 /* Home view 1 (index-v1.html): the three product columns at half their height, so the band takes less of the screen */
-.ways--half .ways-row { height: 400px; }
+.ways--half .ways-row { height: 520px; }
 .ways--half .way { padding: 32px 40px; gap: 24px; }
-@media (max-width: 1180px) { .ways--half .way { min-height: 320px; } }
+@media (max-width: 1180px) { .ways--half .way { min-height: 400px; } }
+/* View 1 hover: the hovered card widens, the other two narrow under a black shade */
+.way-shade { position: absolute !important; inset: 0; z-index: 2 !important; background: #000; opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (min-width: 1181px) {
+  .ways--half .way { transition: flex-grow .6s cubic-bezier(.2,.7,.2,1); }
+  .ways--half .ways-row:hover .way:hover, .ways--half .ways-row:focus-within .way:focus-visible { flex-grow: 1.7; }
+  .ways--half .ways-row:hover .way:not(:hover) .way-shade { opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) { .ways--half .way, .way-shade { transition: none; } }
