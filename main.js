@@ -935,7 +935,7 @@ return { setup: setup, render: render, manifest: manifest };
   update();
 })();
 
-/* ---------- You stay in control: scroll-linked accordion + stacking layers ---------- */
+/* ---------- You stay in control: timed accordion + stacking layers (was scroll-linked) ---------- */
 /* Scroll drives both the layers stacking and each step's 3px progress line (--fill) together (Agentation note) */
 (function () {
   var track = document.getElementById('control-track');
@@ -952,11 +952,12 @@ return { setup: setup, render: render, manifest: manifest };
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
-  function progress() {
-    var r = track.getBoundingClientRect();
-    var dist = track.offsetHeight - window.innerHeight;
-    return dist > 0 ? clamp(-r.top / dist) : 0;
-  }
+  // Time drives the steps now, not scroll (Agentation notes): each step's bar fills over STEP ms, then the next step
+  // opens and its layer drops in. It runs only while the section is on screen and pauses while the pointer is over the
+  // text column; after the last step it holds, then the layers lift away and it starts again.
+  var STEP = 4500, HOLD = 1200, REWIND = 600; // a bit quicker (Agentation note)
+  var tp = 0, phase = 'run', phaseT = 0, last = 0, hovering = false, onScreen = false;
+  function progress() { return tp; }
 
   function fitStack() {
     var cs = getComputedStyle(stage);
@@ -989,8 +990,15 @@ return { setup: setup, render: render, manifest: manifest };
 
     var active = 0;
     for (var k = 0; k < N; k++) if (arrived[k] >= 0.5) active = k;
+    // Each step's bar runs 0 -> 1 across the exact stretch where that step is open (a step opens once its slab is
+    // half arrived, a little before its segment starts), so a bar never snaps to full or sits empty (Agentation note).
+    function openAt(k) {
+      if (k <= 0) return 0;
+      if (k >= N) return 1;
+      return k * seg - 0.10 + (reduce ? 0.5 : 1 - Math.pow(0.5, 1 / 3)) * 0.16;
+    }
     items.forEach(function (it, k) {
-      var fill = k < active ? 1 : k > active ? 0 : clamp((p - k * seg) / seg);
+      var fill = k !== active ? 0 : clamp((p - openAt(k)) / (openAt(k + 1) - openAt(k))); // finished steps go back to the grey track (Agentation note)
       it.style.setProperty('--fill', fill.toFixed(3));
     });
     if (active !== current) {
@@ -1003,19 +1011,37 @@ return { setup: setup, render: render, manifest: manifest };
     }
   }
 
-  var ticking = false;
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; render(); }); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  var left = document.querySelector('.control-left');
+  if (left) {
+    left.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+    left.addEventListener('pointerleave', function () { hovering = false; });
+  }
+  new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(track);
+  function tick(now) {
+    var dt = last ? Math.min(now - last, 100) : 0; last = now;
+    if (onScreen && !hovering && !document.hidden) {
+      if (phase === 'run') {
+        tp = Math.min(1, tp + dt / (N * STEP));
+        if (tp >= 1) { phase = 'hold'; phaseT = 0; }
+      } else if (phase === 'hold') {
+        phaseT += dt; if (phaseT >= HOLD) { phase = 'rewind'; phaseT = 0; }
+      } else {
+        phaseT += dt; tp = Math.max(0, 1 - phaseT / REWIND);
+        if (tp <= 0) { tp = 0; phase = 'run'; }
+      }
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
   window.addEventListener('resize', function () { fitStack(); render(); });
   new ResizeObserver(fitStack).observe(stage);
 
-  // Clicking a point scrolls to its step.
+  // Clicking a step jumps straight to it (its bar starts from empty).
   items.forEach(function (it, k) {
     it.querySelector('.acc-head').addEventListener('click', function () {
-      var dist = track.offsetHeight - window.innerHeight;
-      var top = track.getBoundingClientRect().top + window.scrollY;
-      var target = top + dist * (k / N + (k ? 0.1 : 0.02));
-      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+      var seg = 1 / N;
+      tp = k === 0 ? 0 : Math.min(1, k * seg - 0.10 + 0.034); phase = 'run'; render();
     });
   });
 
@@ -1157,6 +1183,14 @@ return { setup: setup, render: render, manifest: manifest };
     });
     var w = document.querySelector('.wordmark');
     if (w && rail) rail.classList.toggle('on-light', w.classList.contains('on-light'));
+    // The bar's tint blends with scroll instead of flipping: it takes the share of its own height that sits over a
+    // light band (sampled at 9 points), mixing near-black (10) to white (255) as a band edge passes under it (Agentation note)
+    if (rail) {
+      var rr = rail.getBoundingClientRect(), n = 0, K = 8;
+      for (var i = 0; i <= K; i++) if (lightAt(rr.top + (rr.height - 1) * i / K)) n++;
+      var v = Math.round(10 + 245 * (n / (K + 1)));
+      rail.style.setProperty('--rail-wash', v + ',' + v + ',' + v);
+    }
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', req, { passive: true });
@@ -1253,4 +1287,25 @@ return { setup: setup, render: render, manifest: manifest };
     window.addEventListener('load', centre);
     if ('ResizeObserver' in window) new ResizeObserver(centre).observe(sc);
   });
+})();
+
+/* Nav page switch (Agentation note): on a plain click of another page in the rail, the current square scales down and fades out
+   (styles.css .is-leaving, 140ms), then the page changes; the new page's square scales back in on load. Skipped for reduced motion,
+   modifier or middle clicks, and new-tab links. */
+(function () {
+  var links = document.querySelector('.rail .index-links');
+  if (!links) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  links.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a || a.classList.contains('is-current') || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== '_self') return;
+    if (still.matches || !links.querySelector('a.is-current')) return;
+    e.preventDefault();
+    links.classList.add('is-leaving');
+    var href = a.href;
+    setTimeout(function () { window.location.href = href; }, 140);
+  });
+  // coming back via the back button restores the page as it was left; show the square again
+  window.addEventListener('pageshow', function (e) { if (e.persisted) links.classList.remove('is-leaving'); });
 })();
