@@ -1491,6 +1491,7 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
 @media (hover: hover) and (min-width: 1181px) {
   .ways--half .way { transition: flex-grow .6s cubic-bezier(.2,.7,.2,1); }
   .ways--half .ways-row:hover .way:hover, .ways--half .ways-row:focus-within .way:focus-visible { flex-grow: 1.7; }
-  .ways--half .ways-row:hover .way:not(:hover) .way-shade { opacity: .55; }
+  .ways--half .ways-row:hover .way:not(:hover) .way-shade { opacity: .4; }
+  .ways--half .way:hover::before, .ways--half .way:focus-visible::before { filter: none; } /* the hovered card keeps its full brightness; only the others dim */
 }
 @media (prefers-reduced-motion: reduce) { .ways--half .way, .way-shade { transition: none; } }
