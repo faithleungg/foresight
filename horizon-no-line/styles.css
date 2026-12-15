@@ -1481,3 +1481,8 @@ a[href^="tel:"] .copy-note.is-on { transform: translate(0, -50%); }
   100% { opacity: 1; transform: none; }
 }
 
+
+/* Home view 1 (index-v1.html): the three product columns at half their height, so the band takes less of the screen */
+.ways--half .ways-row { height: 400px; }
+.ways--half .way { padding: 32px 40px; gap: 24px; }
+@media (max-width: 1180px) { .ways--half .way { min-height: 320px; } }

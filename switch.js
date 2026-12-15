@@ -1,9 +1,15 @@
-/* Preview switch (not part of the site). Only the EMR page has one: it flips between the page's two views. */
+/* Preview switch (not part of the site). Pages with alternate views (home, EMR) get a toggle between them. */
 (function () {
-  var m = location.pathname.match(/^(.*\/)(emr(?:-v2)?)(?:\.html)?$/);
+  /* page groups with alternate views: [file name (no .html), link, label] */
+  var GROUPS = [
+    [['index', '', 'Current'], ['index-v1', 'index-v1', 'View 1 \u00b7 Half height']],
+    [['emr', 'emr', 'View 1 \u00b7 Lines'], ['emr-v2', 'emr-v2', 'View 2 \u00b7 Photo']]
+  ];
+  var m = location.pathname.match(/^(.*\/)([^\/]*?)(?:\.html)?$/);
   if (!m) return;
-  var base = m[1], cur = m[2];
-  var VIEWS = [['emr', 'View 1 \u00b7 Lines'], ['emr-v2', 'View 2 \u00b7 Photo']];
+  var base = m[1], cur = m[2] || 'index', VIEWS = null;
+  GROUPS.forEach(function (g) { g.forEach(function (v) { if (v[0] === cur) VIEWS = g; }); });
+  if (!VIEWS) return;
   var css = document.createElement('style');
   css.textContent =
     '#mode-switch{position:fixed;z-index:2147483000;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;padding:3px;' +
@@ -17,10 +23,10 @@
   var bar = document.createElement('div');
   bar.id = 'mode-switch';
   bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'EMR view (preview only, not part of the site)');
+  bar.setAttribute('aria-label', 'Page view (preview only, not part of the site)');
   VIEWS.forEach(function (v) {
     var a = document.createElement('a');
-    a.href = base + v[0]; a.textContent = v[1];
+    a.href = base + v[1]; a.textContent = v[2];
     if (v[0] === cur) a.setAttribute('aria-current', 'page');
     bar.appendChild(a);
   });
